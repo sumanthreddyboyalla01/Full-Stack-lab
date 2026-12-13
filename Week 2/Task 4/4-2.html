@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Account signup</title></head>
+<body>
+<h1>Learning Portal Signup</h1>
+<form onreset="document.getElementById('confirm').setCustomValidity('')" onsubmit="event.preventDefault();alert('Demo account validated')">
+<fieldset><legend>Account details</legend>
+<p><label for="name">Name</label> <input id="name" required aria-required="true"></p>
+<p><label for="email">Email</label> <input id="email" type="email" required></p>
+<p><label for="pass">Password</label> <input id="pass" oninput="document.getElementById('confirm').dispatchEvent(new Event('input'))" type="password" minlength="6" required></p>
+<p><label for="confirm">Confirm password</label> <input id="confirm" type="password" minlength="6" required oninput="this.setCustomValidity(this.value===document.getElementById('pass').value?'':'Passwords must match')"></p>
+<p><label for="dob">Birth date</label> <input id="dob" type="date" required></p></fieldset>
+<fieldset><legend>Profile</legend>
+<p>Gender: <label><input type="radio" name="gender" required>Male</label> <label><input type="radio" name="gender">Female</label> <label><input type="radio" name="gender">Other</label></p>
+<p>Skills: <label><input type="checkbox">Python</label> <label><input type="checkbox">HTML</label></p>
+<p><label for="country">Country</label> <select id="country" required><option value="">Choose</option><option>India</option><option>Japan</option></select></p>
+<p><label for="photo">Photo</label> <input id="photo" type="file" accept="image/*"></p></fieldset>
+<button>Submit</button> <button type="reset">Reset</button></form>
+</body>
+</html>

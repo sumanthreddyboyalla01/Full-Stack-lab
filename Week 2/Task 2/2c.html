@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Workshop registration</title></head>
+<body>
+<h1>Workshop Registration</h1>
+<form onsubmit="event.preventDefault(); alert('Demo registration complete')">
+<table border="1" cellpadding="7">
+<tr><td><label for="n">Name</label></td><td><input id="n" required></td></tr>
+<tr><td><label for="p">Password</label></td><td><input id="p" type="password" required></td></tr>
+<tr><td><label for="a">Age</label></td><td><input id="a" type="number" min="16" max="100"></td></tr>
+<tr><td><label for="d">Birth date</label></td><td><input id="d" type="date"></td></tr>
+<tr><td>Session</td><td><label><input type="radio" name="s">Morning</label><label><input type="radio" name="s">Afternoon</label></td></tr>
+<tr><td>Interests</td><td><label><input type="checkbox">AI</label><label><input type="checkbox">Web</label></td></tr>
+<tr><td><label for="c">Track</label></td><td><select id="c"><option>Frontend</option><option>Backend</option></select></td></tr>
+<tr><td><label for="m">Notes</label></td><td><textarea id="m"></textarea></td></tr>
+<tr><td colspan="2"><button>Register</button> <button type="reset">Clear</button></td></tr>
+</table></form>
+</body>
+</html>
