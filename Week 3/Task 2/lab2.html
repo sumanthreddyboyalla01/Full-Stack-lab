@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Box Model</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    section { margin: 18px 0; }
+    .tile {
+      width: 100px; height: 36px; padding: 6px;
+      margin: 5px; border: 3px solid #2563eb;
+      background: #eff6ff; text-align: center;
+    }
+    .tile.green { border-color: #059669; }
+    .tile.orange { border-color: #d97706; }
+    .block { display: block; }
+    .inline { display: inline; }
+    .inline-block { display: inline-block; }
+    .content-box { box-sizing: content-box; }
+    .border-box { box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>CSS Box Model and Display</h1>
+  <section>
+    <h3>Block</h3>
+    <div class="tile block">A</div>
+    <div class="tile green block">B</div>
+    <div class="tile orange block">C</div>
+  </section>
+  <section>
+    <h3>Inline</h3>
+    <span class="tile inline">A</span>
+    <span class="tile green inline">B</span>
+    <span class="tile orange inline">C</span>
+  </section>
+  <section>
+    <h3>Inline-block</h3>
+    <div class="tile inline-block">A</div>
+    <div class="tile green inline-block">B</div>
+    <div class="tile orange inline-block">C</div>
+  </section>
+  <section>
+    <h3>Box sizing (width: 100px)</h3>
+    <p>Content-box</p>
+    <div class="tile inline-block content-box">A</div>
+    <div class="tile green inline-block content-box">B</div>
+    <div class="tile orange inline-block content-box">C</div>
+    <p>Border-box</p>
+    <div class="tile inline-block border-box">A</div>
+    <div class="tile green inline-block border-box">B</div>
+    <div class="tile orange inline-block border-box">C</div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transitions and Animations</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 28px; }
+    button {
+      padding: 12px 24px; border: 0; border-radius: 6px;
+      background: #2563eb; color: white; cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+    button:hover { background: #059669; transform: scale(1.08); }
+    .square {
+      width: 72px; height: 72px; margin: 30px;
+      background: #7c3aed; border-radius: 10px;
+      animation: spin 3s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>CSS Transitions and Animations</h1>
+  <h3>Transition (0.3 seconds)</h3>
+  <button>Hover over me</button>
+  <h3>Continuous Rotation (3 seconds)</h3>
+  <div class="square"></div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Positioning</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; min-height: 110vh; }
+    .box { width: 100px; padding: 8px; margin: 8px;
+           border: 2px solid #0e7490; background: #ecfeff; }
+    .normal { position: static; left: 30px; }
+    .shifted { position: relative; left: 30px; top: 4px; }
+    .sticky { position: sticky; top: 0; z-index: 1;
+              background: #164e63; color: white; padding: 8px; }
+    .flow { display: flow-root; }
+    .float-img { float: left; width: 130px; height: 88px;
+                 object-fit: cover; margin: 0 12px 8px 0; }
+    .panel { position: relative; min-height: 132px;
+             background: #f1f5f9; border: 1px solid #94a3b8; }
+    .sidebar { position: absolute; top: 0; bottom: 0; left: 0;
+               width: 130px; padding: 10px; box-sizing: border-box;
+               background: #dbeafe; }
+    .main { margin-left: 130px; padding: 12px; }
+  </style>
+</head>
+<body>
+  <header class="sticky">Sticky Header</header>
+  <h1>Positioning and Float</h1>
+  <h3>Static vs Relative</h3>
+  <div class="box normal">Static</div>
+  <div class="box shifted">Relative</div>
+  <h3>Floating Image</h3>
+  <div class="flow">
+    <img class="float-img" src="assets/china.jpg" alt="Architecture">
+    <p>CSS float lets surrounding text wrap around an image.
+       The image stays on the left while this description
+       uses the available space on its right. A flow-root
+       container includes the floated content in its height.</p>
+  </div>
+  <h3>Absolute Positioning</h3>
+  <div class="panel">
+    <aside class="sidebar">Menu<br><br>Home<br>Projects</aside>
+    <main class="main">
+      <strong>Content area</strong>
+      <p>The sidebar is positioned inside its parent.</p>
+    </main>
+  </div>
+  <p>Scroll the page to observe the sticky header.</p>
+</body>
+</html>

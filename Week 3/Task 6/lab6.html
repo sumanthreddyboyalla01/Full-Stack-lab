@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Layouts</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    section { margin-bottom: 24px; }
+    header, footer { background: #1e3a8a; color: white;
+                     padding: 12px; text-align: center; }
+    .float-nav { padding: 10px; background: #dbeafe; }
+    .article { float: left; width: 68%; background: #f8fafc; }
+    .aside { float: right; width: 32%; background: #ecfdf5; }
+    .article, .aside { padding: 14px; box-sizing: border-box; }
+    footer { clear: both; }
+    .navigation { display: flex; justify-content: space-around;
+                  gap: 8px; list-style: none; padding: 12px;
+                  background: #1e3a8a; }
+    .navigation a { color: white; text-decoration: none; }
+    .gallery { display: grid; gap: 12px;
+               grid-template-columns: repeat(3, 1fr); }
+    .card { border: 1px solid #94a3b8; padding: 8px;
+            border-radius: 6px; }
+    .card img { width: 100%; height: 115px; object-fit: cover; }
+    .caption { display: flex; justify-content: space-between;
+               align-items: center; gap: 6px; font-size: 13px; }
+    @media (max-width: 600px) {
+      .navigation { flex-direction: column; text-align: center; }
+      .gallery { grid-template-columns: 1fr; }
+      .article, .aside { float: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Floats, Flexbox and Grid</h1>
+  <section>
+    <h2>A. Float Layout</h2>
+    <header>Learning Journal</header>
+    <nav class="float-nav">Home | Notes | About</nav>
+    <div class="article">
+      <strong>Today's Topic</strong>
+      <p>Learning to organize web content with CSS.</p>
+    </div>
+    <aside class="aside">
+      <strong>Resources</strong><p>HTML and CSS</p>
+    </aside>
+    <footer>Web Development Lab</footer>
+  </section>
+  <section>
+    <h2>B. Flexbox Navigation</h2>
+    <ul class="navigation">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#notes">Notes</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>C. Grid Gallery with Flexbox Captions</h2>
+    <div class="gallery">
+      <div class="card">
+        <img src="assets/flower.jpg" alt="Orange flower">
+        <div class="caption"><b>Flower</b><span>Nature</span></div>
+      </div>
+      <div class="card">
+        <img src="assets/china.jpg" alt="Temple">
+        <div class="caption"><b>Temple</b><span>Culture</span></div>
+      </div>
+      <div class="card">
+        <img src="assets/grace_hopper.jpg" alt="Grace Hopper">
+        <div class="caption"><b>Grace Hopper</b><span>Tech</span></div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

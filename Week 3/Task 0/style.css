@@ -1,0 +1,11 @@
+body {
+  margin: 32px;
+  background-color: #f8fafc;
+}
+p {
+  font-family: Georgia, serif;
+  line-height: 1.7;
+  color: #334155;
+}
+a { color: #087f8c; }
+img { object-fit: cover; }

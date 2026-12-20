@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Selectors</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 28px; }
+    p { color: #334155; }
+    #topics { background: #f1f5f9; border: 2px solid #64748b;
+              padding: 16px; border-radius: 8px; }
+    .priority { color: #047857; font-weight: bold; }
+    a[href*="http"] { color: #6d28d9; }
+    a:hover { color: #c2410c; text-decoration: underline; }
+    p::first-letter { font-size: 28px; font-weight: bold; }
+    li:nth-child(even) { background: #dbeafe; }
+    li { padding: 6px; }
+    h2::before { content: "> "; color: #0284c7; }
+  </style>
+</head>
+<body>
+  <h1>CSS Selectors and Basic Styling</h1>
+  <p>Learning CSS begins with selecting HTML elements.</p>
+  <div id="topics">
+    <h2>Web Technologies</h2>
+    <ul>
+      <li class="priority">HTML</li>
+      <li>CSS</li>
+      <li class="priority">JavaScript</li>
+      <li>TypeScript</li>
+      <li>Node.js</li>
+      <li>SQL</li>
+    </ul>
+    <h2>Useful Resources</h2>
+    <a href="https://developer.mozilla.org/">MDN Docs</a>
+    &nbsp; | &nbsp;
+    <a href="https://github.com/">GitHub</a>
+  </div>
+</body>
+</html>

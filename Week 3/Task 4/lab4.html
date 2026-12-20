@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Navigation</title>
+  <style>
+    body { margin: 20px; font-family: Arial, sans-serif; }
+    .menu { list-style: none; padding: 8px; margin: 0;
+            background: #164e63; border-radius: 6px; }
+    .menu li { display: inline-block; }
+    .menu a { display: block; padding: 12px 18px;
+              color: white; text-decoration: none; }
+    .menu a:hover, .menu a:focus-visible { background: #0e7490; }
+    @media (max-width: 600px) {
+      .menu li { display: block; }
+      .menu a { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Responsive Navigation Bar</h1>
+  <nav>
+    <ul class="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <p>Resize the window to switch the menu layout.</p>
+</body>
+</html>
