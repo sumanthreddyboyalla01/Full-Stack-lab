@@ -1,51 +1,51 @@
-[C:/oksum/full-stack-week4] $ printf %s 'def add(a, b):
+[D:/Full-Stack/Week -4] $ printf %s 'def add(a, b):
     return a + b
 ' > app.py
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Start calculator'
-[main 9c9f4fb] Start calculator
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Start calculator'
+[main 79ed8df] Start calculator
  1 file changed, 2 insertions(+)
  create mode 100644 app.py
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch -c feature-multiply
+[D:/Full-Stack/Week -4] $ git switch -c feature-multiply
 Switched to a new branch 'feature-multiply'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'def multiply(a, b):
+[D:/Full-Stack/Week -4] $ printf %s 'def multiply(a, b):
     return a * b
 ' > multiply.py
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Add multiplication'
-[feature-multiply 87af2d3] Add multiplication
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add multiplication'
+[feature-multiply 984a49a] Add multiplication
  1 file changed, 2 insertions(+)
  create mode 100644 multiply.py
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch main && git switch -c feature-subtract
+[D:/Full-Stack/Week -4] $ git switch main && git switch -c feature-subtract
 Switched to branch 'main'
 Your branch is ahead of 'origin/main' by 2 commits.
   (use "git push" to publish your local commits)
 Switched to a new branch 'feature-subtract'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'def subtract(a, b):
+[D:/Full-Stack/Week -4] $ printf %s 'def subtract(a, b):
     return a - b
 ' > subtract.py
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Add subtraction'
-[feature-subtract 63dc46a] Add subtraction
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add subtraction'
+[feature-subtract 9b0ca89] Add subtraction
  1 file changed, 2 insertions(+)
  create mode 100644 subtract.py
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch main && git merge --no-ff feature-multiply && git merge --no-ff feature-subtract
+[D:/Full-Stack/Week -4] $ git switch main && git merge --no-ff feature-multiply && git merge --no-ff feature-subtract
 Switched to branch 'main'
 Your branch is ahead of 'origin/main' by 2 commits.
   (use "git push" to publish your local commits)
@@ -59,39 +59,39 @@ Merge made by the 'ort' strategy.
  create mode 100644 subtract.py
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'def add(a, b):
+[D:/Full-Stack/Week -4] $ printf %s 'def add(a, b):
     return a - b
 ' > app.py
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Introduce test bug'
-[main 8996003] Introduce test bug
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Introduce test bug'
+[main c4065dc] Introduce test bug
  1 file changed, 1 insertion(+), 1 deletion(-)
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ python -B -c 'from app import add; assert add(2,3)==5'
+[D:/Full-Stack/Week -4] $ python -B -c 'from app import add; assert add(2,3)==5'
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
 AssertionError
 [exit 1]
 
-[C:/oksum/full-stack-week4] $ git switch -c bugfix-add
+[D:/Full-Stack/Week -4] $ git switch -c bugfix-add
 Switched to a new branch 'bugfix-add'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'def add(a, b):
+[D:/Full-Stack/Week -4] $ printf %s 'def add(a, b):
     return a + b
 ' > app.py
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Fix addition bug'
-[bugfix-add 66073af] Fix addition bug
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Fix addition bug'
+[bugfix-add 1a8cc18] Fix addition bug
  1 file changed, 1 insertion(+), 1 deletion(-)
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch main && git merge --no-ff bugfix-add
+[D:/Full-Stack/Week -4] $ git switch main && git merge --no-ff bugfix-add
 Switched to branch 'main'
 Your branch is ahead of 'origin/main' by 7 commits.
   (use "git push" to publish your local commits)
@@ -100,6 +100,6 @@ Merge made by the 'ort' strategy.
  1 file changed, 1 insertion(+), 1 deletion(-)
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ python -B -c 'from app import add; from multiply import multiply; from subtract import subtract; assert add(2,3)==5 and multiply(2,3)==6 and subtract(5,3)==2; print("3 calculator tests passed")'
+[D:/Full-Stack/Week -4] $ python -B -c 'from app import add; from multiply import multiply; from subtract import subtract; assert add(2,3)==5 and multiply(2,3)==6 and subtract(5,3)==2; print("3 calculator tests passed")'
 3 calculator tests passed
 [exit 0]

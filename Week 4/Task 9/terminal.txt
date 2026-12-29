@@ -1,131 +1,131 @@
-[C:/oksum/full-stack-week4] $ git switch -c feature-rebase
+[D:/Full-Stack/Week -4] $ git switch -c feature-rebase
 Switched to a new branch 'feature-rebase'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'One
+[D:/Full-Stack/Week -4] $ printf %s 'One
 ' > rebase1.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Add rebase one'
-[feature-rebase f982780] Add rebase one
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add rebase one'
+[feature-rebase 821a60c] Add rebase one
  1 file changed, 1 insertion(+)
  create mode 100644 rebase1.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Two
+[D:/Full-Stack/Week -4] $ printf %s 'Two
 ' > rebase2.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Add rebase two'
-[feature-rebase 5f52f77] Add rebase two
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add rebase two'
+[feature-rebase 19c4763] Add rebase two
  1 file changed, 1 insertion(+)
  create mode 100644 rebase2.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch main
+[D:/Full-Stack/Week -4] $ git switch main
 Switched to branch 'main'
 Your branch is ahead of 'origin/main' by 10 commits.
   (use "git push" to publish your local commits)
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Main advances
+[D:/Full-Stack/Week -4] $ printf %s 'Main advances
 ' > main.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Advance main'
-[main b9f6ebc] Advance main
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Advance main'
+[main 886fcb6] Advance main
  1 file changed, 1 insertion(+)
  create mode 100644 main.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch feature-rebase && git log -3 --oneline && git rebase main && git log -3 --oneline
+[D:/Full-Stack/Week -4] $ git switch feature-rebase && git log -3 --oneline && git rebase main && git log -3 --oneline
 Switched to branch 'feature-rebase'
-5f52f77 Add rebase two
-f982780 Add rebase one
-c6e16b1 Add clean JavaScript file
+19c4763 Add rebase two
+821a60c Add rebase one
+190b971 Add clean JavaScript file
 Rebasing (1/2)
 Rebasing (2/2)
 Successfully rebased and updated refs/heads/feature-rebase.
-a65e21f Add rebase two
-823dcaf Add rebase one
-b9f6ebc Advance main
+bcb6c69 Add rebase two
+4d5d1cc Add rebase one
+886fcb6 Advance main
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'WIP 0
+[D:/Full-Stack/Week -4] $ printf %s 'WIP 0
 ' > wip0.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Work in progress 0'
-[feature-rebase 2462bbd] Work in progress 0
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Work in progress 0'
+[feature-rebase 0d34ec0] Work in progress 0
  1 file changed, 1 insertion(+)
  create mode 100644 wip0.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'WIP 1
+[D:/Full-Stack/Week -4] $ printf %s 'WIP 1
 ' > wip1.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Work in progress 1'
-[feature-rebase bd41908] Work in progress 1
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Work in progress 1'
+[feature-rebase fc860d3] Work in progress 1
  1 file changed, 1 insertion(+)
  create mode 100644 wip1.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'WIP 2
+[D:/Full-Stack/Week -4] $ printf %s 'WIP 2
 ' > wip2.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Work in progress 2'
-[feature-rebase cd9a37a] Work in progress 2
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Work in progress 2'
+[feature-rebase 1646937] Work in progress 2
  1 file changed, 1 insertion(+)
  create mode 100644 wip2.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'WIP 3
+[D:/Full-Stack/Week -4] $ printf %s 'WIP 3
 ' > wip3.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Work in progress 3'
-[feature-rebase 142319f] Work in progress 3
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Work in progress 3'
+[feature-rebase 9929e6d] Work in progress 3
  1 file changed, 1 insertion(+)
  create mode 100644 wip3.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git rebase -i HEAD~4 && git log -6 --oneline
+[D:/Full-Stack/Week -4] $ git rebase -i HEAD~4 && git log -6 --oneline
 Rebasing (1/4)
 Rebasing (2/4)
-[detached HEAD e8d54bc] Work in progress 1
- Date: Tue Dec 29 07:38:34 2026 +0000
+[detached HEAD 34105a5] Work in progress 1
+ Date: Tue Dec 29 07:45:38 2026 +0000
  2 files changed, 2 insertions(+)
  create mode 100644 wip0.txt
  create mode 100644 wip1.txt
 Rebasing (3/4)
-[detached HEAD d1fe222] Add final rebase example
- Date: Tue Dec 29 07:38:34 2026 +0000
+[detached HEAD 95ad471] Add final rebase example
+ Date: Tue Dec 29 07:45:38 2026 +0000
  1 file changed, 1 insertion(+)
  create mode 100644 wip2.txt
 Rebasing (4/4)
 Successfully rebased and updated refs/heads/feature-rebase.
-d1fe222 Add final rebase example
-e8d54bc Work in progress 1
-a65e21f Add rebase two
-823dcaf Add rebase one
-b9f6ebc Advance main
-c6e16b1 Add clean JavaScript file
+95ad471 Add final rebase example
+34105a5 Work in progress 1
+bcb6c69 Add rebase two
+4d5d1cc Add rebase one
+886fcb6 Advance main
+190b971 Add clean JavaScript file
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch main && git merge --ff-only feature-rebase && git status --short
+[D:/Full-Stack/Week -4] $ git switch main && git merge --ff-only feature-rebase && git status --short
 Switched to branch 'main'
 Your branch is ahead of 'origin/main' by 11 commits.
   (use "git push" to publish your local commits)
-Updating b9f6ebc..d1fe222
+Updating 886fcb6..95ad471
 Fast-forward
  rebase1.txt | 1 +
  rebase2.txt | 1 +

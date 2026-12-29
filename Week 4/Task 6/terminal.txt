@@ -1,27 +1,27 @@
-[C:/oksum/full-stack-week4] $ printf %s debug > debug.log
+[D:/Full-Stack/Week -4] $ printf %s debug > debug.log
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s cache > __pycache__/demo.pyc
+[D:/Full-Stack/Week -4] $ printf %s cache > __pycache__/demo.pyc
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s generated > node_modules/pkg/index.js
+[D:/Full-Stack/Week -4] $ printf %s generated > node_modules/pkg/index.js
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s generated > target/demo.class
+[D:/Full-Stack/Week -4] $ printf %s generated > target/demo.class
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git status --short
+[D:/Full-Stack/Week -4] $ git status --short
 ?? __pycache__/
 ?? debug.log
 ?? node_modules/
 ?? target/
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s '*.log
+[D:/Full-Stack/Week -4] $ printf %s '*.log
 __pycache__/
 node_modules/
 target/
@@ -29,7 +29,7 @@ target/
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git status --short && git check-ignore debug.log __pycache__/demo.pyc node_modules/pkg/index.js target/demo.class
+[D:/Full-Stack/Week -4] $ git status --short && git check-ignore debug.log __pycache__/demo.pyc node_modules/pkg/index.js target/demo.class
 ?? .gitignore
 debug.log
 __pycache__/demo.pyc
@@ -37,8 +37,8 @@ node_modules/pkg/index.js
 target/demo.class
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Add ignore patterns'
-[main 64c0b7f] Add ignore patterns
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add ignore patterns'
+[main 19e54ff] Add ignore patterns
  1 file changed, 4 insertions(+)
  create mode 100644 .gitignore
 [exit 0]

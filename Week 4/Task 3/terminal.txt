@@ -1,142 +1,142 @@
-[C:/oksum/full-stack-week4] $ git log --oneline --graph --decorate --all && git log -1 --stat
-*   5a3876e (HEAD -> main) Resolve README conflict
+[D:/Full-Stack/Week -4] $ git log --oneline --graph --decorate --all && git log -1 --stat
+*   541fdd5 (HEAD -> main) Resolve README conflict
 |\  
-| * fd9b011 Edit README on feature A
-* | 09ef820 Edit README on main
-* | e23e14d Merge branch 'feature-A'
+| * 73e0204 Edit README on feature A
+* | 199f8d5 Edit README on main
+* | 07e2049 Merge branch 'feature-A'
 |\| 
-| * 2c80f4b Add feature A
-* | 6c15363 Update main README
+| * 32424b1 Add feature A
+* | 584ac20 Update main README
 |/  
-* 8949961 Add hello script
-* 967f175 Update README
-* 44ad336 Initial README
-commit 5a3876e47415068bf4301667a65bd5f489199b63
-Merge: 09ef820 fd9b011
+* cd2c270 Add hello script
+* e0a9868 Update README
+* 2ed6825 Initial README
+commit 541fdd5ba560f27bb39c03ed369eeff84c0a5234
+Merge: 199f8d5 73e0204
 Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@users.noreply.github.com>
-Date:   Tue Dec 29 07:38:29 2026 +0000
+Date:   Tue Dec 29 07:45:32 2026 +0000
 
     Resolve README conflict
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Revert this
+[D:/Full-Stack/Week -4] $ printf %s 'Revert this
 ' > revert.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Add revert example'
-[main ee06954] Add revert example
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add revert example'
+[main e4e0c54] Add revert example
  1 file changed, 1 insertion(+)
  create mode 100644 revert.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git revert --no-edit HEAD && git log -2 --oneline
-[main 84c25f3] Revert "Add revert example"
- Date: Tue Dec 29 07:38:29 2026 +0000
+[D:/Full-Stack/Week -4] $ git revert --no-edit HEAD && git log -2 --oneline
+[main 3877424] Revert "Add revert example"
+ Date: Tue Dec 29 07:45:32 2026 +0000
  1 file changed, 1 deletion(-)
  delete mode 100644 revert.txt
-84c25f3 Revert "Add revert example"
-ee06954 Add revert example
+3877424 Revert "Add revert example"
+e4e0c54 Add revert example
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch -c reset-demo
+[D:/Full-Stack/Week -4] $ git switch -c reset-demo
 Switched to a new branch 'reset-demo'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Change 1
+[D:/Full-Stack/Week -4] $ printf %s 'Change 1
 ' > reset1.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Reset demonstration 1'
-[reset-demo c160379] Reset demonstration 1
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Reset demonstration 1'
+[reset-demo f191178] Reset demonstration 1
  1 file changed, 1 insertion(+)
  create mode 100644 reset1.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Change 2
+[D:/Full-Stack/Week -4] $ printf %s 'Change 2
 ' > reset2.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Reset demonstration 2'
-[reset-demo 95225f0] Reset demonstration 2
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Reset demonstration 2'
+[reset-demo de40e73] Reset demonstration 2
  1 file changed, 1 insertion(+)
  create mode 100644 reset2.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Change 3
+[D:/Full-Stack/Week -4] $ printf %s 'Change 3
 ' > reset3.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Reset demonstration 3'
-[reset-demo b19561c] Reset demonstration 3
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Reset demonstration 3'
+[reset-demo 2573022] Reset demonstration 3
  1 file changed, 1 insertion(+)
  create mode 100644 reset3.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Change 4
+[D:/Full-Stack/Week -4] $ printf %s 'Change 4
 ' > reset4.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Reset demonstration 4'
-[reset-demo 6a6fee1] Reset demonstration 4
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Reset demonstration 4'
+[reset-demo 7845c81] Reset demonstration 4
  1 file changed, 1 insertion(+)
  create mode 100644 reset4.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git reset --soft HEAD~1 && git status --short
+[D:/Full-Stack/Week -4] $ git reset --soft HEAD~1 && git status --short
 A  reset4.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git reset --mixed HEAD~1 && git status --short
+[D:/Full-Stack/Week -4] $ git reset --mixed HEAD~1 && git status --short
 ?? reset3.txt
 ?? reset4.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git reset --hard HEAD~1 && git status --short
-HEAD is now at c160379 Reset demonstration 1
+[D:/Full-Stack/Week -4] $ git reset --hard HEAD~1 && git status --short
+HEAD is now at f191178 Reset demonstration 1
 ?? reset3.txt
 ?? reset4.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git clean -f && git switch main && git branch -D reset-demo
+[D:/Full-Stack/Week -4] $ git clean -f && git switch main && git branch -D reset-demo
 Removing reset3.txt
 Removing reset4.txt
 Switched to branch 'main'
-Deleted branch reset-demo (was c160379).
+Deleted branch reset-demo (was f191178).
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch -c feature-C
+[D:/Full-Stack/Week -4] $ git switch -c feature-C
 Switched to a new branch 'feature-C'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Cherry-pick demo
+[D:/Full-Stack/Week -4] $ printf %s 'Cherry-pick demo
 ' > cherry.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Add cherry example'
-[feature-C 8d1360a] Add cherry example
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add cherry example'
+[feature-C ef7bfed] Add cherry example
  1 file changed, 1 insertion(+)
  create mode 100644 cherry.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git rev-parse --short HEAD
-8d1360a
+[D:/Full-Stack/Week -4] $ git rev-parse --short HEAD
+ef7bfed
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch main && git cherry-pick 8d1360a
+[D:/Full-Stack/Week -4] $ git switch main && git cherry-pick ef7bfed
 Switched to branch 'main'
-[main 8d1360a] Add cherry example
- Date: Tue Dec 29 07:38:30 2026 +0000
+[main ef7bfed] Add cherry example
+ Date: Tue Dec 29 07:45:33 2026 +0000
  1 file changed, 1 insertion(+)
  create mode 100644 cherry.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf 'Stashed line\n' >> README.txt && git stash push -m 'Practice stash' && git switch feature-C && git switch main && git stash pop && git status --short
+[D:/Full-Stack/Week -4] $ printf 'Stashed line\n' >> README.txt && git stash push -m 'Practice stash' && git switch feature-C && git switch main && git stash pop && git status --short
 Saved working directory and index state On main: Practice stash
 Switched to branch 'feature-C'
 Switched to branch 'main'
@@ -147,11 +147,11 @@ Changes not staged for commit:
 	modified:   README.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
-Dropped refs/stash@{0} (a9b6c9a20d52c3e14aacd5b88403f47efec855a0)
+Dropped refs/stash@{0} (e61d0e6129e8690ed4f6de0a09a2d5b3b4abf63e)
  M README.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Apply stashed README'
-[main 8fe4e14] Apply stashed README
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Apply stashed README'
+[main 8452b7f] Apply stashed README
  1 file changed, 1 insertion(+)
 [exit 0]

@@ -6,7 +6,7 @@ Lab date: 23 December 2026; practice execution: 29 December 2026.
 
 Target: [Full-Stack-lab](https://github.com/sumanthreddyboyalla01/Full-Stack-lab), branch `main`, folder `Week 4`.
 
-Practice folder: `C:/oksum/full-stack-week4` is the relative project path created inside the isolated Linux sandbox, not a claim of execution on a physical Windows C: drive.
+Reference screenshot: `oksum@Sumanth`, UCRT64, folder `D:/Full-Stack/Week -4` (Git Bash: `/d/Full-Stack/Week -4`). The exercise runner uses the relative folder `D:/Full-Stack/Week -4` inside an isolated Linux sandbox. Displayed prompts use the reference identity and Git Bash path notation, not a claim of execution on Windows. The reference screenshot initializes master; the exercises explicitly initialize main to match the existing GitHub repository.
 
 Each Task folder contains genuine terminal transcripts from an isolated Linux Git practice environment, plus relevant example source files. The practice remote is a temporary local bare Git repository, not the live GitHub repository. The account identity is a local Git configuration for the exercises; no other student's output is reused.
 

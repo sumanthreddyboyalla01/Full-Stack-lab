@@ -1,74 +1,74 @@
-[C:/oksum/full-stack-week4] $ git switch -c feature-A
+[D:/Full-Stack/Week -4] $ git switch -c feature-A
 Switched to a new branch 'feature-A'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Feature A
+[D:/Full-Stack/Week -4] $ printf %s 'Feature A
 ' > featureA.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Add feature A'
-[feature-A 2c80f4b] Add feature A
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add feature A'
+[feature-A 32424b1] Add feature A
  1 file changed, 1 insertion(+)
  create mode 100644 featureA.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch main
+[D:/Full-Stack/Week -4] $ git switch main
 Switched to branch 'main'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Main edit
+[D:/Full-Stack/Week -4] $ printf %s 'Main edit
 ' > README.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Update main README'
-[main 6c15363] Update main README
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Update main README'
+[main 584ac20] Update main README
  1 file changed, 1 insertion(+), 2 deletions(-)
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git merge feature-A
+[D:/Full-Stack/Week -4] $ git merge feature-A
 Merge made by the 'ort' strategy.
  featureA.txt | 1 +
  1 file changed, 1 insertion(+)
  create mode 100644 featureA.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch feature-A
+[D:/Full-Stack/Week -4] $ git switch feature-A
 Switched to branch 'feature-A'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Feature edit
+[D:/Full-Stack/Week -4] $ printf %s 'Feature edit
 ' > README.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Edit README on feature A'
-[feature-A fd9b011] Edit README on feature A
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Edit README on feature A'
+[feature-A 73e0204] Edit README on feature A
  1 file changed, 1 insertion(+), 2 deletions(-)
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch main
+[D:/Full-Stack/Week -4] $ git switch main
 Switched to branch 'main'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Main conflict edit
+[D:/Full-Stack/Week -4] $ printf %s 'Main conflict edit
 ' > README.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Edit README on main'
-[main 09ef820] Edit README on main
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Edit README on main'
+[main 199f8d5] Edit README on main
  1 file changed, 1 insertion(+), 1 deletion(-)
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git merge feature-A
+[D:/Full-Stack/Week -4] $ git merge feature-A
 Auto-merging README.txt
 CONFLICT (content): Merge conflict in README.txt
 Automatic merge failed; fix conflicts and then commit the result.
 [exit 1]
 
-[C:/oksum/full-stack-week4] $ cat README.txt
+[D:/Full-Stack/Week -4] $ cat README.txt
 <<<<<<< HEAD
 Main conflict edit
 =======
@@ -76,53 +76,53 @@ Feature edit
 >>>>>>> feature-A
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Resolved README from main and feature A
+[D:/Full-Stack/Week -4] $ printf %s 'Resolved README from main and feature A
 ' > README.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Resolve README conflict'
-[main 5a3876e] Resolve README conflict
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Resolve README conflict'
+[main 541fdd5] Resolve README conflict
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git branch -d feature-A && git switch -c feature-B
-Deleted branch feature-A (was fd9b011).
+[D:/Full-Stack/Week -4] $ git branch -d feature-A && git switch -c feature-B
+Deleted branch feature-A (was 73e0204).
 Switched to a new branch 'feature-B'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Temporary branch
+[D:/Full-Stack/Week -4] $ printf %s 'Temporary branch
 ' > discard.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Temporary feature B'
-[feature-B 0e008c8] Temporary feature B
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Temporary feature B'
+[feature-B ed64103] Temporary feature B
  1 file changed, 1 insertion(+)
  create mode 100644 discard.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch main
+[D:/Full-Stack/Week -4] $ git switch main
 Switched to branch 'main'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git branch -d feature-B
+[D:/Full-Stack/Week -4] $ git branch -d feature-B
 error: the branch 'feature-B' is not fully merged
 hint: If you are sure you want to delete it, run 'git branch -D feature-B'
 hint: Disable this message with "git config set advice.forceDeleteBranch false"
 [exit 1]
 
-[C:/oksum/full-stack-week4] $ git branch -D feature-B && git log --oneline --graph --all
-Deleted branch feature-B (was 0e008c8).
-*   5a3876e Resolve README conflict
+[D:/Full-Stack/Week -4] $ git branch -D feature-B && git log --oneline --graph --all
+Deleted branch feature-B (was ed64103).
+*   541fdd5 Resolve README conflict
 |\  
-| * fd9b011 Edit README on feature A
-* | 09ef820 Edit README on main
-* | e23e14d Merge branch 'feature-A'
+| * 73e0204 Edit README on feature A
+* | 199f8d5 Edit README on main
+* | 07e2049 Merge branch 'feature-A'
 |\| 
-| * 2c80f4b Add feature A
-* | 6c15363 Update main README
+| * 32424b1 Add feature A
+* | 584ac20 Update main README
 |/  
-* 8949961 Add hello script
-* 967f175 Update README
-* 44ad336 Initial README
+* cd2c270 Add hello script
+* e0a9868 Update README
+* 2ed6825 Initial README
 [exit 0]

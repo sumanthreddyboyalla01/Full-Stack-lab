@@ -23,7 +23,7 @@ def save():
         d=OUT/f'Task {n}'; d.mkdir(exist_ok=True)
         (d/'terminal.txt').write_text('\n\n'.join(parts)+'\n')
 try:
-    d=ROOT/'C:'/'oksum'/'full-stack-week4'
+    d=ROOT/'D:'/'Full-Stack'/'Week -4'
     d.mkdir(parents=True)
     run('git --version && git init -b main',d)
     run('git config user.name "Boyalla Sumanth Reddy" && git config user.email "sumanthreddyboyalla01@users.noreply.github.com" && git config user.name',d)

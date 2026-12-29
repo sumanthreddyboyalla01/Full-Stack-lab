@@ -1,24 +1,24 @@
-[C:/oksum/full-stack-week4] $ printf %s 'Contributor one
+[D:/Full-Stack/Week -4] $ printf %s 'Contributor one
 ' > user1.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Add contributor one'
-[main aa43cdb] Add contributor one
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add contributor one'
+[main dd5c74b] Add contributor one
  1 file changed, 1 insertion(+)
  create mode 100644 user1.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git push origin main
+[D:/Full-Stack/Week -4] $ git push origin main
 To ../../../remote.git
-   8fe4e14..aa43cdb  main -> main
+   8452b7f..dd5c74b  main -> main
 [exit 0]
 
 [collaborator] $ git pull --ff-only origin main
-From /tmp/week4-practice-990lv59c/remote
+From /tmp/week4-practice-z3s35mex/remote
  * branch            main       -> FETCH_HEAD
-   8fe4e14..aa43cdb  main       -> origin/main
-Updating 8fe4e14..aa43cdb
+   8452b7f..dd5c74b  main       -> origin/main
+Updating 8452b7f..dd5c74b
 Fast-forward
  user1.txt | 1 +
  1 file changed, 1 insertion(+)
@@ -31,21 +31,21 @@ Fast-forward
 [exit 0]
 
 [collaborator] $ git add -A && git commit -m 'Add contributor two'
-[main 4d2c7f9] Add contributor two
+[main 46c60cd] Add contributor two
  1 file changed, 1 insertion(+)
  create mode 100644 user2.txt
 [exit 0]
 
 [collaborator] $ git push origin main
-To /tmp/week4-practice-990lv59c/remote.git
-   aa43cdb..4d2c7f9  main -> main
+To /tmp/week4-practice-z3s35mex/remote.git
+   dd5c74b..46c60cd  main -> main
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git pull --ff-only origin main && git switch -c feature-login-page
+[D:/Full-Stack/Week -4] $ git pull --ff-only origin main && git switch -c feature-login-page
 From ../../../remote
  * branch            main       -> FETCH_HEAD
-   aa43cdb..4d2c7f9  main       -> origin/main
-Updating aa43cdb..4d2c7f9
+   dd5c74b..46c60cd  main       -> origin/main
+Updating dd5c74b..46c60cd
 Fast-forward
  user2.txt | 1 +
  1 file changed, 1 insertion(+)
@@ -53,24 +53,24 @@ Fast-forward
 Switched to a new branch 'feature-login-page'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s '<form><input name="username" required></form>
+[D:/Full-Stack/Week -4] $ printf %s '<form><input name="username" required></form>
 ' > login.html
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Implement login page'
-[feature-login-page 7d1e6ec] Implement login page
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Implement login page'
+[feature-login-page b774b27] Implement login page
  1 file changed, 1 insertion(+)
  create mode 100644 login.html
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git push -u origin feature-login-page
+[D:/Full-Stack/Week -4] $ git push -u origin feature-login-page
 To ../../../remote.git
  * [new branch]      feature-login-page -> feature-login-page
 branch 'feature-login-page' set up to track 'origin/feature-login-page'.
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git switch main && git merge --no-ff feature-login-page && git push origin main
+[D:/Full-Stack/Week -4] $ git switch main && git merge --no-ff feature-login-page && git push origin main
 Switched to branch 'main'
 Your branch is up to date with 'origin/main'.
 Merge made by the 'ort' strategy.
@@ -78,47 +78,47 @@ Merge made by the 'ort' strategy.
  1 file changed, 1 insertion(+)
  create mode 100644 login.html
 To ../../../remote.git
-   4d2c7f9..2ff0f89  main -> main
+   46c60cd..acec34e  main -> main
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Base content
+[D:/Full-Stack/Week -4] $ printf %s 'Base content
 ' > file.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Add conflict sample'
-[main 2dd856c] Add conflict sample
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add conflict sample'
+[main aae6e01] Add conflict sample
  1 file changed, 1 insertion(+)
  create mode 100644 file.txt
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git push origin main && git switch -c branch-X
+[D:/Full-Stack/Week -4] $ git push origin main && git switch -c branch-X
 To ../../../remote.git
-   2ff0f89..2dd856c  main -> main
+   acec34e..aae6e01  main -> main
 Switched to a new branch 'branch-X'
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Change X
+[D:/Full-Stack/Week -4] $ printf %s 'Change X
 ' > file.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Change X'
-[branch-X e78713b] Change X
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Change X'
+[branch-X 6e74a5e] Change X
  1 file changed, 1 insertion(+), 1 deletion(-)
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git push -u origin branch-X
+[D:/Full-Stack/Week -4] $ git push -u origin branch-X
 To ../../../remote.git
  * [new branch]      branch-X -> branch-X
 branch 'branch-X' set up to track 'origin/branch-X'.
 [exit 0]
 
 [collaborator] $ git pull --ff-only origin main && git switch -c branch-Y
-From /tmp/week4-practice-990lv59c/remote
+From /tmp/week4-practice-z3s35mex/remote
  * branch            main       -> FETCH_HEAD
-   4d2c7f9..2dd856c  main       -> origin/main
-Updating 4d2c7f9..2dd856c
+   46c60cd..aae6e01  main       -> origin/main
+Updating 46c60cd..aae6e01
 Fast-forward
  file.txt   | 1 +
  login.html | 1 +
@@ -134,12 +134,12 @@ Switched to a new branch 'branch-Y'
 [exit 0]
 
 [collaborator] $ git add -A && git commit -m 'Change Y'
-[branch-Y f73d025] Change Y
+[branch-Y f9b7393] Change Y
  1 file changed, 1 insertion(+), 1 deletion(-)
 [exit 0]
 
 [collaborator] $ git push -u origin branch-Y && git switch main && git merge --no-ff branch-Y && git push origin main
-To /tmp/week4-practice-990lv59c/remote.git
+To /tmp/week4-practice-z3s35mex/remote.git
  * [new branch]      branch-Y -> branch-Y
 branch 'branch-Y' set up to track 'origin/branch-Y'.
 Switched to branch 'main'
@@ -147,37 +147,37 @@ Your branch is up to date with 'origin/main'.
 Merge made by the 'ort' strategy.
  file.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-To /tmp/week4-practice-990lv59c/remote.git
-   2dd856c..8a9691b  main -> main
+To /tmp/week4-practice-z3s35mex/remote.git
+   aae6e01..2a8c813  main -> main
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git fetch origin && git merge origin/main
+[D:/Full-Stack/Week -4] $ git fetch origin && git merge origin/main
 From ../../../remote
  * [new branch]      branch-Y   -> origin/branch-Y
-   2dd856c..8a9691b  main       -> origin/main
+   aae6e01..2a8c813  main       -> origin/main
 Auto-merging file.txt
 CONFLICT (content): Merge conflict in file.txt
 Automatic merge failed; fix conflicts and then commit the result.
 [exit 1]
 
-[C:/oksum/full-stack-week4] $ printf %s 'Combined changes X and Y
+[D:/Full-Stack/Week -4] $ printf %s 'Combined changes X and Y
 ' > file.txt
 
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git add -A && git commit -m 'Resolve collaboration conflict'
-[branch-X 837e2e3] Resolve collaboration conflict
+[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Resolve collaboration conflict'
+[branch-X dad6cd2] Resolve collaboration conflict
 [exit 0]
 
-[C:/oksum/full-stack-week4] $ git push origin branch-X && git switch main && git pull --ff-only origin main && git merge --no-ff branch-X && git push origin main
+[D:/Full-Stack/Week -4] $ git push origin branch-X && git switch main && git pull --ff-only origin main && git merge --no-ff branch-X && git push origin main
 To ../../../remote.git
-   e78713b..837e2e3  branch-X -> branch-X
+   6e74a5e..dad6cd2  branch-X -> branch-X
 Switched to branch 'main'
 Your branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.
   (use "git pull" to update your local branch)
 From ../../../remote
  * branch            main       -> FETCH_HEAD
-Updating 2dd856c..8a9691b
+Updating aae6e01..2a8c813
 Fast-forward
  file.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
@@ -185,5 +185,5 @@ Merge made by the 'ort' strategy.
  file.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 To ../../../remote.git
-   8a9691b..81d95c1  main -> main
+   2a8c813..06eaf6e  main -> main
 [exit 0]
