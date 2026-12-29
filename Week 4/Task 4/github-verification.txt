@@ -1,0 +1,10 @@
+GitHub repository metadata verified on 29 December 2026:
+Repository: sumanthreddyboyalla01/Full-Stack-lab
+URL: https://github.com/sumanthreddyboyalla01/Full-Stack-lab
+Visibility: public
+Default branch: main
+Initial main commit before this submission: c7b0d6985b594de2e398c760526492158852c94d
+Existing top-level folders before this submission: Week 1, Week 2, Week 3
+Submission destination: Week 4/
+Source: GitHub repository, branch and contents API responses.
+Practice Git push and clone in terminal.txt refer to the isolated local bare repository.

@@ -1,0 +1,105 @@
+[Full-Stack-lab/Week 4/practice] $ printf %s 'def add(a, b):
+    return a + b
+' > app.py
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Start calculator'
+[main a1a8bce] Start calculator
+ 1 file changed, 2 insertions(+)
+ create mode 100644 app.py
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git switch -c feature-multiply
+Switched to a new branch 'feature-multiply'
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'def multiply(a, b):
+    return a * b
+' > multiply.py
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Add multiplication'
+[feature-multiply c3d7ee0] Add multiplication
+ 1 file changed, 2 insertions(+)
+ create mode 100644 multiply.py
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git switch main && git switch -c feature-subtract
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+Switched to a new branch 'feature-subtract'
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'def subtract(a, b):
+    return a - b
+' > subtract.py
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Add subtraction'
+[feature-subtract 383ee8f] Add subtraction
+ 1 file changed, 2 insertions(+)
+ create mode 100644 subtract.py
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git switch main && git merge --no-ff feature-multiply && git merge --no-ff feature-subtract
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+Merge made by the 'ort' strategy.
+ multiply.py | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 multiply.py
+Merge made by the 'ort' strategy.
+ subtract.py | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 subtract.py
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'def add(a, b):
+    return a - b
+' > app.py
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Introduce test bug'
+[main 98c8bd8] Introduce test bug
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ python -B -c 'from app import add; assert add(2,3)==5'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError
+[exit 1]
+
+[Full-Stack-lab/Week 4/practice] $ git switch -c bugfix-add
+Switched to a new branch 'bugfix-add'
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'def add(a, b):
+    return a + b
+' > app.py
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Fix addition bug'
+[bugfix-add 6ee2f69] Fix addition bug
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git switch main && git merge --no-ff bugfix-add
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 7 commits.
+  (use "git push" to publish your local commits)
+Merge made by the 'ort' strategy.
+ app.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ python -B -c 'from app import add; from multiply import multiply; from subtract import subtract; assert add(2,3)==5 and multiply(2,3)==6 and subtract(5,3)==2; print("3 calculator tests passed")'
+3 calculator tests passed
+[exit 0]

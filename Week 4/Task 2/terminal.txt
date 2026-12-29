@@ -1,0 +1,128 @@
+[Full-Stack-lab/Week 4/practice] $ git switch -c feature-A
+Switched to a new branch 'feature-A'
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'Feature A
+' > featureA.txt
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Add feature A'
+[feature-A 18be81b] Add feature A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 featureA.txt
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git switch main
+Switched to branch 'main'
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'Main edit
+' > README.txt
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Update main README'
+[main 48fe7f4] Update main README
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git merge feature-A
+Merge made by the 'ort' strategy.
+ featureA.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 featureA.txt
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git switch feature-A
+Switched to branch 'feature-A'
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'Feature edit
+' > README.txt
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Edit README on feature A'
+[feature-A f7957b7] Edit README on feature A
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git switch main
+Switched to branch 'main'
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'Main conflict edit
+' > README.txt
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Edit README on main'
+[main c16f283] Edit README on main
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git merge feature-A
+Auto-merging README.txt
+CONFLICT (content): Merge conflict in README.txt
+Automatic merge failed; fix conflicts and then commit the result.
+[exit 1]
+
+[Full-Stack-lab/Week 4/practice] $ cat README.txt
+<<<<<<< HEAD
+Main conflict edit
+=======
+Feature edit
+>>>>>>> feature-A
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'Resolved README from main and feature A
+' > README.txt
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Resolve README conflict'
+[main d56d639] Resolve README conflict
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git branch -d feature-A && git switch -c feature-B
+Deleted branch feature-A (was f7957b7).
+Switched to a new branch 'feature-B'
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'Temporary branch
+' > discard.txt
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Temporary feature B'
+[feature-B d587e3e] Temporary feature B
+ 1 file changed, 1 insertion(+)
+ create mode 100644 discard.txt
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git switch main
+Switched to branch 'main'
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git branch -d feature-B
+error: the branch 'feature-B' is not fully merged
+hint: If you are sure you want to delete it, run 'git branch -D feature-B'
+hint: Disable this message with "git config set advice.forceDeleteBranch false"
+[exit 1]
+
+[Full-Stack-lab/Week 4/practice] $ git branch -D feature-B && git log --oneline --graph --all
+Deleted branch feature-B (was d587e3e).
+*   d56d639 Resolve README conflict
+|\  
+| * f7957b7 Edit README on feature A
+* | c16f283 Edit README on main
+* | c389488 Merge branch 'feature-A'
+|\| 
+| * 18be81b Add feature A
+* | 48fe7f4 Update main README
+|/  
+* 375f517 Add hello script
+* 8a5be3f Update README
+* 5a0c945 Initial README
+[exit 0]

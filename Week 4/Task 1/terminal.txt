@@ -1,0 +1,63 @@
+[Full-Stack-lab/Week 4/practice] $ git --version && git init -b main
+git version 2.56.1
+Initialized empty Git repository in /tmp/week4-practice-dzkz5u8a/Full-Stack-lab/Week 4/practice/.git/
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git config user.name "Boyalla Sumanth Reddy" && git config user.email "sumanthreddyboyalla01@users.noreply.github.com" && git config user.name
+Boyalla Sumanth Reddy
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf 'Week 4 Git practice\n' > README.txt
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Initial README'
+[main (root-commit) 5a0c945] Initial README
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.txt
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git log --oneline
+5a0c945 Initial README
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf 'Second line\n' >> README.txt && git status --short && git diff
+ M README.txt
+diff --git a/README.txt b/README.txt
+index da5be54..6dba776 100644
+--- a/README.txt
++++ b/README.txt
+@@ -1 +1,2 @@
+ Week 4 Git practice
++Second line
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add README.txt && git diff --cached && git commit -m "Update README"
+diff --git a/README.txt b/README.txt
+index da5be54..6dba776 100644
+--- a/README.txt
++++ b/README.txt
+@@ -1 +1,2 @@
+ Week 4 Git practice
++Second line
+[main 8a5be3f] Update README
+ 1 file changed, 1 insertion(+)
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf 'print("Hello, Git!")\n' > hello.py
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Add hello script'
+[main 375f517] Add hello script
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hello.py
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf 'Discard me\n' >> README.txt && git restore README.txt && git status --short
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf 'Unstage me\n' >> README.txt && git add README.txt && git restore --staged README.txt && git status --short && git restore README.txt
+ M README.txt
+[exit 0]

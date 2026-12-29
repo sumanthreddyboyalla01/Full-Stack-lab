@@ -1,0 +1,44 @@
+[Full-Stack-lab/Week 4/practice] $ printf %s debug > debug.log
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s cache > __pycache__/demo.pyc
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s generated > node_modules/pkg/index.js
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s generated > target/demo.class
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git status --short
+?? __pycache__/
+?? debug.log
+?? node_modules/
+?? target/
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s '*.log
+__pycache__/
+node_modules/
+target/
+' > .gitignore
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git status --short && git check-ignore debug.log __pycache__/demo.pyc node_modules/pkg/index.js target/demo.class
+?? .gitignore
+debug.log
+__pycache__/demo.pyc
+node_modules/pkg/index.js
+target/demo.class
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Add ignore patterns'
+[main 41efcaa] Add ignore patterns
+ 1 file changed, 4 insertions(+)
+ create mode 100644 .gitignore
+[exit 0]

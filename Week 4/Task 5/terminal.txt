@@ -1,0 +1,189 @@
+[Full-Stack-lab/Week 4/practice] $ printf %s 'Contributor one
+' > user1.txt
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Add contributor one'
+[main c12b813] Add contributor one
+ 1 file changed, 1 insertion(+)
+ create mode 100644 user1.txt
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git push origin main
+To ../../../remote.git
+   08a2fc8..c12b813  main -> main
+[exit 0]
+
+[collaborator] $ git pull --ff-only origin main
+From /tmp/week4-practice-dzkz5u8a/remote
+ * branch            main       -> FETCH_HEAD
+   08a2fc8..c12b813  main       -> origin/main
+Updating 08a2fc8..c12b813
+Fast-forward
+ user1.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 user1.txt
+[exit 0]
+
+[collaborator] $ printf %s 'Contributor two simulation
+' > user2.txt
+
+[exit 0]
+
+[collaborator] $ git add -A && git commit -m 'Add contributor two'
+[main 1059b4d] Add contributor two
+ 1 file changed, 1 insertion(+)
+ create mode 100644 user2.txt
+[exit 0]
+
+[collaborator] $ git push origin main
+To /tmp/week4-practice-dzkz5u8a/remote.git
+   c12b813..1059b4d  main -> main
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git pull --ff-only origin main && git switch -c feature-login-page
+From ../../../remote
+ * branch            main       -> FETCH_HEAD
+   c12b813..1059b4d  main       -> origin/main
+Updating c12b813..1059b4d
+Fast-forward
+ user2.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 user2.txt
+Switched to a new branch 'feature-login-page'
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s '<form><input name="username" required></form>
+' > login.html
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Implement login page'
+[feature-login-page c223969] Implement login page
+ 1 file changed, 1 insertion(+)
+ create mode 100644 login.html
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git push -u origin feature-login-page
+To ../../../remote.git
+ * [new branch]      feature-login-page -> feature-login-page
+branch 'feature-login-page' set up to track 'origin/feature-login-page'.
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git switch main && git merge --no-ff feature-login-page && git push origin main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+Merge made by the 'ort' strategy.
+ login.html | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 login.html
+To ../../../remote.git
+   1059b4d..6da5839  main -> main
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'Base content
+' > file.txt
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Add conflict sample'
+[main ba37bc8] Add conflict sample
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file.txt
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git push origin main && git switch -c branch-X
+To ../../../remote.git
+   6da5839..ba37bc8  main -> main
+Switched to a new branch 'branch-X'
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'Change X
+' > file.txt
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Change X'
+[branch-X 3fd02e7] Change X
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git push -u origin branch-X
+To ../../../remote.git
+ * [new branch]      branch-X -> branch-X
+branch 'branch-X' set up to track 'origin/branch-X'.
+[exit 0]
+
+[collaborator] $ git pull --ff-only origin main && git switch -c branch-Y
+From /tmp/week4-practice-dzkz5u8a/remote
+ * branch            main       -> FETCH_HEAD
+   1059b4d..ba37bc8  main       -> origin/main
+Updating 1059b4d..ba37bc8
+Fast-forward
+ file.txt   | 1 +
+ login.html | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 file.txt
+ create mode 100644 login.html
+Switched to a new branch 'branch-Y'
+[exit 0]
+
+[collaborator] $ printf %s 'Change Y
+' > file.txt
+
+[exit 0]
+
+[collaborator] $ git add -A && git commit -m 'Change Y'
+[branch-Y c3c8898] Change Y
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[collaborator] $ git push -u origin branch-Y && git switch main && git merge --no-ff branch-Y && git push origin main
+To /tmp/week4-practice-dzkz5u8a/remote.git
+ * [new branch]      branch-Y -> branch-Y
+branch 'branch-Y' set up to track 'origin/branch-Y'.
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+Merge made by the 'ort' strategy.
+ file.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+To /tmp/week4-practice-dzkz5u8a/remote.git
+   ba37bc8..d70b8ba  main -> main
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git fetch origin && git merge origin/main
+From ../../../remote
+ * [new branch]      branch-Y   -> origin/branch-Y
+   ba37bc8..d70b8ba  main       -> origin/main
+Auto-merging file.txt
+CONFLICT (content): Merge conflict in file.txt
+Automatic merge failed; fix conflicts and then commit the result.
+[exit 1]
+
+[Full-Stack-lab/Week 4/practice] $ printf %s 'Combined changes X and Y
+' > file.txt
+
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git add -A && git commit -m 'Resolve collaboration conflict'
+[branch-X 6437cb6] Resolve collaboration conflict
+[exit 0]
+
+[Full-Stack-lab/Week 4/practice] $ git push origin branch-X && git switch main && git pull --ff-only origin main && git merge --no-ff branch-X && git push origin main
+To ../../../remote.git
+   3fd02e7..6437cb6  branch-X -> branch-X
+Switched to branch 'main'
+Your branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+From ../../../remote
+ * branch            main       -> FETCH_HEAD
+Updating ba37bc8..d70b8ba
+Fast-forward
+ file.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Merge made by the 'ort' strategy.
+ file.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+To ../../../remote.git
+   d70b8ba..0bfdcd7  main -> main
+[exit 0]
