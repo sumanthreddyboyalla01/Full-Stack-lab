@@ -1,4 +1,4 @@
-[Full-Stack-lab/Week 4/practice] $ printf %s '#!/bin/sh
+[C:/oksum/full-stack-week4] $ printf %s '#!/bin/sh
 if git diff --cached --name-only --diff-filter=ACM | grep -q "\.js$"; then
   if git diff --cached -- "*.js" | grep -q "^+.*console\.log"; then
     echo "Debug statement blocked"; exit 1
@@ -8,7 +8,7 @@ fi
 
 [exit 0]
 
-[Full-Stack-lab/Week 4/practice] $ printf %s '#!/bin/sh
+[C:/oksum/full-stack-week4] $ printf %s '#!/bin/sh
 if [ "$(head -n 1 "$1" | awk '"'"'{print length($0)}'"'"')" -lt 10 ]; then
   echo "Commit message must be at least 10 characters"; exit 1
 fi
@@ -16,30 +16,30 @@ fi
 
 [exit 0]
 
-[Full-Stack-lab/Week 4/practice] $ chmod +x .git/hooks/pre-commit .git/hooks/commit-msg
+[C:/oksum/full-stack-week4] $ chmod +x .git/hooks/pre-commit .git/hooks/commit-msg
 
 [exit 0]
 
-[Full-Stack-lab/Week 4/practice] $ printf %s 'console.log("debug");
+[C:/oksum/full-stack-week4] $ printf %s 'console.log("debug");
 ' > app.js
 
 [exit 0]
 
-[Full-Stack-lab/Week 4/practice] $ git add app.js && git commit -m "Add JavaScript file"
+[C:/oksum/full-stack-week4] $ git add app.js && git commit -m "Add JavaScript file"
 Debug statement blocked
 [exit 1]
 
-[Full-Stack-lab/Week 4/practice] $ printf %s 'const ready = true;
+[C:/oksum/full-stack-week4] $ printf %s 'const ready = true;
 ' > app.js
 
 [exit 0]
 
-[Full-Stack-lab/Week 4/practice] $ git add app.js && git commit -m "short"
+[C:/oksum/full-stack-week4] $ git add app.js && git commit -m "short"
 Commit message must be at least 10 characters
 [exit 1]
 
-[Full-Stack-lab/Week 4/practice] $ git commit -m "Add clean JavaScript file"
-[main dbe7ab5] Add clean JavaScript file
+[C:/oksum/full-stack-week4] $ git commit -m "Add clean JavaScript file"
+[main c6e16b1] Add clean JavaScript file
  1 file changed, 1 insertion(+)
  create mode 100644 app.js
 [exit 0]

@@ -23,7 +23,7 @@ def save():
         d=OUT/f'Task {n}'; d.mkdir(exist_ok=True)
         (d/'terminal.txt').write_text('\n\n'.join(parts)+'\n')
 try:
-    d=ROOT/'Full-Stack-lab'/'Week 4'/'practice'
+    d=ROOT/'C:'/'oksum'/'full-stack-week4'
     d.mkdir(parents=True)
     run('git --version && git init -b main',d)
     run('git config user.name "Boyalla Sumanth Reddy" && git config user.email "sumanthreddyboyalla01@users.noreply.github.com" && git config user.name',d)
@@ -111,6 +111,16 @@ open(p,'w').writelines(picks)
         target=OUT/f'Task {i}'; target.mkdir(exist_ok=True)
         for f in files: shutil.copyfile(d/f,target/f)
     (OUT/'Task 8'/'pre-commit').write_text(pre); (OUT/'Task 8'/'commit-msg').write_text(msg)
+    # Preserve local commits even if an exercise deleted a branch or rewrote history.
+    hist = sp.check_output(['git','reflog','--all','--format=%H'], cwd=d, text=True)
+    shas = sorted(set(hist.splitlines()))
+    for sha in shas:
+        sp.run(['git','update-ref',f'refs/tags/practice-evidence/{sha}',sha],cwd=d,check=True)
+    bundle=OUT/'practice-history.bundle'
+    if bundle.exists(): bundle.unlink()
+    sp.run(['git','bundle','create',str(bundle),'--all'],cwd=d,check=True)
+    sp.run(['git','bundle','verify',str(bundle)],cwd=d,check=True,stdout=sp.DEVNULL,stderr=sp.DEVNULL)
+    (OUT/'practice-commit-hashes.txt').write_text('\n'.join(shas)+'\n')
 finally:
     save()
     shutil.rmtree(ROOT)

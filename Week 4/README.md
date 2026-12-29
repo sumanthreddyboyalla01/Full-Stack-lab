@@ -6,6 +6,8 @@ Lab date: 23 December 2026; practice execution: 29 December 2026.
 
 Target: [Full-Stack-lab](https://github.com/sumanthreddyboyalla01/Full-Stack-lab), branch `main`, folder `Week 4`.
 
+Practice folder: `C:/oksum/full-stack-week4` is the relative project path created inside the isolated Linux sandbox, not a claim of execution on a physical Windows C: drive.
+
 Each Task folder contains genuine terminal transcripts from an isolated Linux Git practice environment, plus relevant example source files. The practice remote is a temporary local bare Git repository, not the live GitHub repository. The account identity is a local Git configuration for the exercises; no other student's output is reused.
 
 | Task | Topic | Evidence |
@@ -21,5 +23,7 @@ Each Task folder contains genuine terminal transcripts from an isolated Linux Gi
 | 9 | Rebase | simple and interactive rebase |
 
 Run `python run_practice.py` from this directory to reproduce the practice. The script creates and removes its own temporary repositories. It never force-pushes or writes to GitHub.
+
+The genuine exercise commits are preserved in `practice-history.bundle` and their full hashes are listed in `practice-commit-hashes.txt` for independent verification. The bundle is separate from the live repository branch.
 
 The PDF contains the exercise instructions, terminal evidence, and observations. The original exercise date is retained, but all outputs reflect the later execution date.

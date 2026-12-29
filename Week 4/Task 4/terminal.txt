@@ -1,8 +1,8 @@
 [.] $ git init --bare --initial-branch=main remote.git
-Initialized empty Git repository in /tmp/week4-practice-dzkz5u8a/remote.git/
+Initialized empty Git repository in /tmp/week4-practice-990lv59c/remote.git/
 [exit 0]
 
-[Full-Stack-lab/Week 4/practice] $ git remote add origin ../../../remote.git && git remote -v && git push -u origin main
+[C:/oksum/full-stack-week4] $ git remote add origin ../../../remote.git && git remote -v && git push -u origin main
 origin	../../../remote.git (fetch)
 origin	../../../remote.git (push)
 To ../../../remote.git
@@ -19,7 +19,7 @@ featureA.txt
 hello.py
 [exit 0]
 
-[Full-Stack-lab/Week 4/practice] $ git remote add github https://github.com/sumanthreddyboyalla01/Full-Stack-lab.git && git remote -v
+[C:/oksum/full-stack-week4] $ git remote add github https://github.com/sumanthreddyboyalla01/Full-Stack-lab.git && git remote -v
 github	https://github.com/sumanthreddyboyalla01/Full-Stack-lab.git (fetch)
 github	https://github.com/sumanthreddyboyalla01/Full-Stack-lab.git (push)
 origin	../../../remote.git (fetch)
