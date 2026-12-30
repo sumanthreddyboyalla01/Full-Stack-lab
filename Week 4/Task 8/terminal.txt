@@ -1,45 +1,197 @@
-[D:/Full-Stack/Week -4] $ printf %s '#!/bin/sh
-if git diff --cached --name-only --diff-filter=ACM | grep -q "\.js$"; then
-  if git diff --cached -- "*.js" | grep -q "^+.*console\.log"; then
-    echo "Debug statement blocked"; exit 1
-  fi
-fi
-' > .git/hooks/pre-commit
+# Task 8: Git hooks
+Captured Git command results — isolated local practice, 29 December 2026.
+Prompt display: cse lab@lab 3-10 | BASH | ~/Desktop/fullstack/week4
+GitHub-style remotes are local bare repositories. Directory changes are shown in the DOCX; this text export lists the command results.
 
-[exit 0]
+$ mkdir -p task8
 
-[D:/Full-Stack/Week -4] $ printf %s '#!/bin/sh
-if [ "$(head -n 1 "$1" | awk '"'"'{print length($0)}'"'"')" -lt 10 ]; then
-  echo "Commit message must be at least 10 characters"; exit 1
-fi
-' > .git/hooks/commit-msg
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ chmod +x .git/hooks/pre-commit .git/hooks/commit-msg
+$ mkdir git-hooks-demo
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'console.log("debug");
-' > app.js
 
-[exit 0]
+$ git init -b main
+Initialized empty Git repository in /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/git-hooks-demo/.git/
 
-[D:/Full-Stack/Week -4] $ git add app.js && git commit -m "Add JavaScript file"
-Debug statement blocked
-[exit 1]
 
-[D:/Full-Stack/Week -4] $ printf %s 'const ready = true;
-' > app.js
+$ echo 'print("Hello World")' > app.py
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git add app.js && git commit -m "short"
-Commit message must be at least 10 characters
-[exit 1]
 
-[D:/Full-Stack/Week -4] $ git commit -m "Add clean JavaScript file"
-[main 190b971] Add clean JavaScript file
+$ git add app.py
+
+
+
+$ git commit -m "Initialized Git hooks demonstration"
+[main (root-commit) 2a7b772] Initialized Git hooks demonstration
  1 file changed, 1 insertion(+)
- create mode 100644 app.js
-[exit 0]
+ create mode 100644 app.py
+
+
+$ ls -a
+.
+..
+.git
+app.py
+
+
+$ cat > .git/hooks/pre-commit <<'EOF'
+#!/bin/sh
+echo "Running pre-commit hook..."
+if git diff --cached --name-only | grep -qx app.py && git show :app.py | grep -q DEBUG; then
+  echo "ERROR: Debug statements detected."
+  echo "Remove debug statements before committing."
+  exit 1
+fi
+echo "Pre-commit validation passed."
+exit 0
+EOF
+
+
+
+$ chmod +x .git/hooks/pre-commit
+
+
+
+$ cat .git/hooks/pre-commit
+#!/bin/sh
+echo "Running pre-commit hook..."
+if git diff --cached --name-only | grep -qx app.py && git show :app.py | grep -q DEBUG; then
+  echo "ERROR: Debug statements detected."
+  echo "Remove debug statements before committing."
+  exit 1
+fi
+echo "Pre-commit validation passed."
+exit 0
+
+
+$ cat .git/hooks/pre-commit
+#!/bin/sh
+echo "Running pre-commit hook..."
+if git diff --cached --name-only | grep -qx app.py && git show :app.py | grep -q DEBUG; then
+  echo "ERROR: Debug statements detected."
+  echo "Remove debug statements before committing."
+  exit 1
+fi
+echo "Pre-commit validation passed."
+exit 0
+
+
+$ echo 'print("DEBUG: Testing application")' >> app.py
+
+
+
+$ cat app.py
+print("Hello World")
+print("DEBUG: Testing application")
+
+
+$ git add app.py
+
+
+
+$ git commit -m "Added application debug statement"
+Running pre-commit hook...
+ERROR: Debug statements detected.
+Remove debug statements before committing.
+[exit 1]
+
+
+$ echo 'print("Hello Git Hooks")' > app.py
+
+
+
+$ git add app.py
+
+
+
+$ git commit -m "Updated application without debug statements"
+Running pre-commit hook...
+Pre-commit validation passed.
+[main b3d194b] Updated application without debug statements
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+
+$ cat > .git/hooks/commit-msg <<'EOF'
+#!/bin/sh
+echo "Running commit-msg hook..."
+message=$(head -n 1 "$1")
+length=${#message}
+if [ "$length" -lt 15 ]; then
+  echo "ERROR: Commit message is too short."
+  echo "Minimum required length: 15 characters."
+  echo "Current length: $length characters."
+  exit 1
+fi
+echo "Commit message validation passed."
+exit 0
+EOF
+
+
+
+$ chmod +x .git/hooks/commit-msg
+
+
+
+$ cat .git/hooks/commit-msg
+#!/bin/sh
+echo "Running commit-msg hook..."
+message=$(head -n 1 "$1")
+length=${#message}
+if [ "$length" -lt 15 ]; then
+  echo "ERROR: Commit message is too short."
+  echo "Minimum required length: 15 characters."
+  echo "Current length: $length characters."
+  exit 1
+fi
+echo "Commit message validation passed."
+exit 0
+
+
+$ echo 'print("Commit message validation")' >> app.py
+
+
+
+$ git add app.py
+
+
+
+$ git commit -m "Fix"
+Running pre-commit hook...
+Pre-commit validation passed.
+Running commit-msg hook...
+ERROR: Commit message is too short.
+Minimum required length: 15 characters.
+Current length: 3 characters.
+[exit 1]
+
+
+$ git commit -m "Added commit message validation demonstration"
+Running pre-commit hook...
+Pre-commit validation passed.
+Running commit-msg hook...
+Commit message validation passed.
+[main 398776d] Added commit message validation demonstration
+ 1 file changed, 1 insertion(+)
+
+
+$ git log --oneline
+398776d Added commit message validation demonstration
+b3d194b Updated application without debug statements
+2a7b772 Initialized Git hooks demonstration
+
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+
+
+$ printf "%s\n" "Post-receive concept: run builds, tests and deployment after push." "GitHub equivalent: CI/CD workflows using GitHub Actions."
+Post-receive concept: run builds, tests and deployment after push.
+GitHub equivalent: CI/CD workflows using GitHub Actions.
+
+
+$ mkdir -p task8
+
+

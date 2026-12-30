@@ -1,105 +1,679 @@
-[D:/Full-Stack/Week -4] $ printf %s 'def add(a, b):
-    return a + b
-' > app.py
+# Task 7: Collaborative To-Do List Manager
+Captured Git command results — isolated local practice, 29 December 2026.
+Prompt display: cse lab@lab 3-10 | BASH | ~/Desktop/fullstack/week4
+GitHub-style remotes are local bare repositories. Directory changes are shown in the DOCX; this text export lists the command results.
 
-[exit 0]
+$ mkdir -p task7-project
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Start calculator'
-[main 79ed8df] Start calculator
+
+
+$ git init --bare -b main remotes/todo-list-manager.git
+Initialized empty Git repository in /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/remotes/todo-list-manager.git/
+
+
+$ git --git-dir=remotes/todo-list-manager.git symbolic-ref HEAD
+refs/heads/main
+
+
+$ ls remotes
+my-github-project.git
+todo-list-manager.git
+
+
+$ mkdir -p task7
+
+
+
+$ git clone ../remotes/todo-list-manager.git user1
+Cloning into 'user1'...
+warning: You appear to have cloned an empty repository.
+done.
+
+
+$ git status
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+
+
+$ git remote -v
+origin	/workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git (fetch)
+origin	/workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git (push)
+
+
+$ cat > main.py <<'EOF'
+print("To-Do List Manager")
+print("Welcome!")
+EOF
+
+
+
+$ python3 main.py
+To-Do List Manager
+Welcome!
+
+
+$ git add main.py
+
+
+
+$ git commit -m "Initialized To-Do List Manager application"
+[main (root-commit) 0b353fb] Initialized To-Do List Manager application
  1 file changed, 2 insertions(+)
- create mode 100644 app.py
-[exit 0]
+ create mode 100644 main.py
 
-[D:/Full-Stack/Week -4] $ git switch -c feature-multiply
-Switched to a new branch 'feature-multiply'
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'def multiply(a, b):
-    return a * b
-' > multiply.py
+$ git push -u origin main
+To /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add multiplication'
-[feature-multiply 984a49a] Add multiplication
- 1 file changed, 2 insertions(+)
- create mode 100644 multiply.py
-[exit 0]
+$ git clone ../remotes/todo-list-manager.git user2
+Cloning into 'user2'...
+done.
 
-[D:/Full-Stack/Week -4] $ git switch main && git switch -c feature-subtract
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+$ git remote -v
+origin	/workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git (fetch)
+origin	/workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git (push)
+
+
+$ git pull origin main
+From /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+
+$ python3 main.py
+To-Do List Manager
+Welcome!
+
+
+$ git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+
+
+$ git pull origin main
+From /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+
+$ git switch -c feature-add-task
+Switched to a new branch 'feature-add-task'
+
+
+$ git branch
+* feature-add-task
+  main
+
+
+$ cat > add_task.py <<'EOF'
+def add_task(tasks, name):
+    if not name:
+        return False
+    tasks.append({"name": name, "done": False})
+    return True
+EOF
+
+
+
+$ cat > main.py <<'EOF'
+from add_task import add_task
+tasks = []
+add_task(tasks, "Study Git")
+print("To-Do List Manager")
+print(tasks)
+EOF
+
+
+
+$ python3 main.py
+To-Do List Manager
+[{'name': 'Study Git', 'done': False}]
+
+
+$ git status
+On branch feature-add-task
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   main.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	__pycache__/
+	add_task.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+
+$ git add add_task.py main.py
+
+
+
+$ git commit -m "Implemented add task feature"
+[feature-add-task 7f46fe0] Implemented add task feature
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+ create mode 100644 add_task.py
+
+
+$ git push -u origin feature-add-task
+To /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git
+ * [new branch]      feature-add-task -> feature-add-task
+branch 'feature-add-task' set up to track 'origin/feature-add-task'.
+
+
+$ git fetch origin
+
+
+
+$ git merge origin/main
+Already up to date.
+
+
+$ git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+
+
+$ git pull origin main
+From /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+
+$ git switch -c feature-view-task
+Switched to a new branch 'feature-view-task'
+
+
+$ git branch
+* feature-view-task
+  main
+
+
+$ cat > view_task.py <<'EOF'
+def view_tasks(tasks):
+    for number, task in enumerate(tasks, 1):
+        print(f"{number}. {task['name']} - {'Done' if task['done'] else 'Pending'}")
+EOF
+
+
+
+$ cat > main.py <<'EOF'
+from view_task import view_tasks
+tasks = [{"name": "Study Git", "done": False}]
+print("To-Do List Manager")
+view_tasks(tasks)
+EOF
+
+
+
+$ python3 main.py
+To-Do List Manager
+1. Study Git - Pending
+
+
+$ python3 main.py
+To-Do List Manager
+1. Study Git - Pending
+
+
+$ git status
+On branch feature-view-task
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   main.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	__pycache__/
+	view_task.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+
+$ git add view_task.py main.py
+
+
+
+$ git commit -m "Implemented view tasks feature"
+[feature-view-task 1a4102c] Implemented view tasks feature
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+ create mode 100644 view_task.py
+
+
+$ git push -u origin feature-view-task
+To /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git
+ * [new branch]      feature-view-task -> feature-view-task
+branch 'feature-view-task' set up to track 'origin/feature-view-task'.
+
+
+$ git fetch origin
+From /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager
+ * [new branch]      feature-add-task -> origin/feature-add-task
+
+
+$ git branch -a
+* feature-view-task
+  main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/feature-add-task
+  remotes/origin/feature-view-task
+  remotes/origin/main
+
+
+$ git log --oneline --graph --all --decorate
+* 1a4102c (HEAD -> feature-view-task, origin/feature-view-task) Implemented view tasks feature
+| * 7f46fe0 (origin/feature-add-task) Implemented add task feature
+|/  
+* 0b353fb (origin/main, origin/HEAD, main) Initialized To-Do List Manager application
+
+
+$ git log --oneline main..feature-add-task
+7f46fe0 Implemented add task feature
+
+
+$ git diff main...feature-add-task --stat
+ add_task.py | 5 +++++
+ main.py     | 5 ++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+
+$ git diff main...feature-add-task -- add_task.py
+diff --git a/add_task.py b/add_task.py
+new file mode 100644
+index 0000000..9043d34
+--- /dev/null
++++ b/add_task.py
+@@ -0,0 +1,5 @@
++def add_task(tasks, name):
++    if not name:
++        return False
++    tasks.append({"name": name, "done": False})
++    return True
+
+
+$ git log --oneline main..feature-view-task
+1a4102c Implemented view tasks feature
+
+
+$ git diff main...feature-view-task --stat
+ main.py      | 4 +++-
+ view_task.py | 3 +++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+
+$ git diff main...feature-view-task -- view_task.py
+diff --git a/view_task.py b/view_task.py
+new file mode 100644
+index 0000000..0a1cd84
+--- /dev/null
++++ b/view_task.py
+@@ -0,0 +1,3 @@
++def view_tasks(tasks):
++    for number, task in enumerate(tasks, 1):
++        print(f"{number}. {task['name']} - {'Done' if task['done'] else 'Pending'}")
+
+
+$ git diff main...feature-add-task -- add_task.py
+diff --git a/add_task.py b/add_task.py
+new file mode 100644
+index 0000000..9043d34
+--- /dev/null
++++ b/add_task.py
+@@ -0,0 +1,5 @@
++def add_task(tasks, name):
++    if not name:
++        return False
++    tasks.append({"name": name, "done": False})
++    return True
+
+
+$ cat add_task.py
+def add_task(tasks, name):
+    if not name:
+        return False
+    tasks.append({"name": name, "done": False})
+    return True
+
+
+$ git switch feature-add-task
+Already on 'feature-add-task'
+Your branch is up to date with 'origin/feature-add-task'.
+
+
+$ sed -i "/if not name:/i\    name = name.strip()" add_task.py
+
+
+
+$ git diff
+diff --git a/add_task.py b/add_task.py
+index 9043d34..ce5b9f9 100644
+--- a/add_task.py
++++ b/add_task.py
+@@ -1,4 +1,5 @@
+ def add_task(tasks, name):
++    name = name.strip()
+     if not name:
+         return False
+     tasks.append({"name": name, "done": False})
+
+
+$ git add add_task.py
+
+
+
+$ git commit -m "Improved task name validation based on review"
+[feature-add-task 4078c7f] Improved task name validation based on review
+ 1 file changed, 1 insertion(+)
+
+
+$ git push origin feature-add-task
+To /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git
+   7f46fe0..4078c7f  feature-add-task -> feature-add-task
+
+
+$ git switch main
 Switched to branch 'main'
-Your branch is ahead of 'origin/main' by 2 commits.
-  (use "git push" to publish your local commits)
-Switched to a new branch 'feature-subtract'
-[exit 0]
+Your branch is up to date with 'origin/main'.
 
-[D:/Full-Stack/Week -4] $ printf %s 'def subtract(a, b):
-    return a - b
-' > subtract.py
 
-[exit 0]
-
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add subtraction'
-[feature-subtract 9b0ca89] Add subtraction
- 1 file changed, 2 insertions(+)
- create mode 100644 subtract.py
-[exit 0]
-
-[D:/Full-Stack/Week -4] $ git switch main && git merge --no-ff feature-multiply && git merge --no-ff feature-subtract
-Switched to branch 'main'
-Your branch is ahead of 'origin/main' by 2 commits.
-  (use "git push" to publish your local commits)
+$ git merge --no-ff feature-add-task -m "Merge feature-add-task"
 Merge made by the 'ort' strategy.
- multiply.py | 2 ++
- 1 file changed, 2 insertions(+)
- create mode 100644 multiply.py
-Merge made by the 'ort' strategy.
- subtract.py | 2 ++
- 1 file changed, 2 insertions(+)
- create mode 100644 subtract.py
-[exit 0]
+ add_task.py | 6 ++++++
+ main.py     | 5 ++++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+ create mode 100644 add_task.py
 
-[D:/Full-Stack/Week -4] $ printf %s 'def add(a, b):
-    return a - b
-' > app.py
 
-[exit 0]
+$ git push origin main
+To /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git
+   0b353fb..512a9b0  main -> main
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Introduce test bug'
-[main c4065dc] Introduce test bug
- 1 file changed, 1 insertion(+), 1 deletion(-)
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ python -B -c 'from app import add; assert add(2,3)==5'
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-AssertionError
+$ mkdir -p task7
+
+
+
+$ ls
+README.txt
+cherry_feature.txt
+featureA.txt
+hello.py
+task1
+task2
+task3
+task4
+task5
+task6
+task7
+
+
+$ git switch feature-view-task
+Already on 'feature-view-task'
+Your branch is up to date with 'origin/feature-view-task'.
+
+
+$ echo "    print(f\"Total tasks: {len(tasks)}\")" >> view_task.py
+
+
+
+$ cat view_task.py
+def view_tasks(tasks):
+    for number, task in enumerate(tasks, 1):
+        print(f"{number}. {task['name']} - {'Done' if task['done'] else 'Pending'}")
+    print(f"Total tasks: {len(tasks)}")
+
+
+$ git add view_task.py
+
+
+
+$ git commit -m "Added total task count based on review"
+[feature-view-task 62088fd] Added total task count based on review
+ 1 file changed, 1 insertion(+)
+
+
+$ git push origin feature-view-task
+To /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git
+   1a4102c..62088fd  feature-view-task -> feature-view-task
+
+
+$ git fetch origin
+From /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager
+   7f46fe0..4078c7f  feature-add-task -> origin/feature-add-task
+   0b353fb..512a9b0  main             -> origin/main
+
+
+$ git merge origin/main
+Auto-merging main.py
+CONFLICT (content): Merge conflict in main.py
+Automatic merge failed; fix conflicts and then commit the result.
 [exit 1]
 
-[D:/Full-Stack/Week -4] $ git switch -c bugfix-add
-Switched to a new branch 'bugfix-add'
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'def add(a, b):
-    return a + b
-' > app.py
+$ git status
+On branch feature-view-task
+Your branch is up to date with 'origin/feature-view-task'.
 
-[exit 0]
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Fix addition bug'
-[bugfix-add 1a8cc18] Fix addition bug
- 1 file changed, 1 insertion(+), 1 deletion(-)
-[exit 0]
+Changes to be committed:
+	new file:   add_task.py
 
-[D:/Full-Stack/Week -4] $ git switch main && git merge --no-ff bugfix-add
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   main.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	__pycache__/
+
+
+
+$ git status
+On branch feature-view-task
+Your branch is up to date with 'origin/feature-view-task'.
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Changes to be committed:
+	new file:   add_task.py
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   main.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	__pycache__/
+
+
+
+$ cat main.py
+<<<<<<< HEAD
+from view_task import view_tasks
+tasks = [{"name": "Study Git", "done": False}]
+print("To-Do List Manager")
+view_tasks(tasks)
+=======
+from add_task import add_task
+tasks = []
+add_task(tasks, "Study Git")
+print("To-Do List Manager")
+print(tasks)
+>>>>>>> origin/main
+
+
+$ git diff --name-only --diff-filter=U
+main.py
+
+
+$ cat main.py
+<<<<<<< HEAD
+from view_task import view_tasks
+tasks = [{"name": "Study Git", "done": False}]
+print("To-Do List Manager")
+view_tasks(tasks)
+=======
+from add_task import add_task
+tasks = []
+add_task(tasks, "Study Git")
+print("To-Do List Manager")
+print(tasks)
+>>>>>>> origin/main
+
+
+$ cat > main.py <<'EOF'
+from add_task import add_task
+from view_task import view_tasks
+tasks = []
+add_task(tasks, "Study Git")
+print("To-Do List Manager")
+view_tasks(tasks)
+EOF
+
+
+
+$ python3 main.py
+To-Do List Manager
+1. Study Git - Pending
+Total tasks: 1
+
+
+$ git add main.py
+
+
+
+$ git commit -m "Resolved merge conflict and integrated add and view features"
+[feature-view-task e9604ff] Resolved merge conflict and integrated add and view features
+
+
+$ git push origin feature-view-task
+To /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git
+   62088fd..e9604ff  feature-view-task -> feature-view-task
+
+
+$ git switch main
 Switched to branch 'main'
-Your branch is ahead of 'origin/main' by 7 commits.
-  (use "git push" to publish your local commits)
-Merge made by the 'ort' strategy.
- app.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-[exit 0]
+Your branch is behind 'origin/main' by 3 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
 
-[D:/Full-Stack/Week -4] $ python -B -c 'from app import add; from multiply import multiply; from subtract import subtract; assert add(2,3)==5 and multiply(2,3)==6 and subtract(5,3)==2; print("3 calculator tests passed")'
-3 calculator tests passed
-[exit 0]
+
+$ git pull origin main
+From /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager
+ * branch            main       -> FETCH_HEAD
+Updating 0b353fb..512a9b0
+Fast-forward
+ add_task.py | 6 ++++++
+ main.py     | 5 ++++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+ create mode 100644 add_task.py
+
+
+$ git merge --no-ff feature-view-task -m "Merge feature-view-task"
+Merge made by the 'ort' strategy.
+ main.py      | 3 ++-
+ view_task.py | 4 ++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+ create mode 100644 view_task.py
+
+
+$ git push origin main
+To /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/task7-project/../remotes/todo-list-manager.git
+   512a9b0..658864c  main -> main
+
+
+$ git show --stat HEAD
+commit 658864ca11942b07f18fc0a3b315dfc7e821a4b8
+Merge: 512a9b0 e9604ff
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:27 2026 +0530
+
+    Merge feature-view-task
+
+ main.py      | 3 ++-
+ view_task.py | 4 ++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+
+$ git log --oneline --graph --all --decorate -10
+*   658864c (HEAD -> main, origin/main, origin/HEAD) Merge feature-view-task
+|\  
+| *   e9604ff (origin/feature-view-task, feature-view-task) Resolved merge conflict and integrated add and view features
+| |\  
+| |/  
+|/|   
+* |   512a9b0 Merge feature-add-task
+|\ \  
+| * | 4078c7f (origin/feature-add-task) Improved task name validation based on review
+| * | 7f46fe0 Implemented add task feature
+|/ /  
+| * 62088fd Added total task count based on review
+| * 1a4102c Implemented view tasks feature
+|/  
+* 0b353fb Initialized To-Do List Manager application
+
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	__pycache__/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+
+$ git log --oneline --graph --all --decorate
+*   658864c (HEAD -> main, origin/main, origin/HEAD) Merge feature-view-task
+|\  
+| *   e9604ff (origin/feature-view-task, feature-view-task) Resolved merge conflict and integrated add and view features
+| |\  
+| |/  
+|/|   
+* |   512a9b0 Merge feature-add-task
+|\ \  
+| * | 4078c7f (origin/feature-add-task) Improved task name validation based on review
+| * | 7f46fe0 Implemented add task feature
+|/ /  
+| * 62088fd Added total task count based on review
+| * 1a4102c Implemented view tasks feature
+|/  
+* 0b353fb Initialized To-Do List Manager application
+
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	__pycache__/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+
+$ python3 main.py
+To-Do List Manager
+1. Study Git - Pending
+Total tasks: 1
+

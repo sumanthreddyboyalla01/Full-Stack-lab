@@ -1,189 +1,621 @@
-[D:/Full-Stack/Week -4] $ printf %s 'Contributor one
-' > user1.txt
+# Task 5: Collaboration
+Captured Git command results — isolated local practice, 29 December 2026.
+Prompt display: cse lab@lab 3-10 | BASH | ~/Desktop/fullstack/week4
+GitHub-style remotes are local bare repositories. Directory changes are shown in the DOCX; this text export lists the command results.
 
-[exit 0]
+$ git remote -v
+origin	../remotes/my-github-project.git (fetch)
+origin	../remotes/my-github-project.git (push)
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add contributor one'
-[main dd5c74b] Add contributor one
- 1 file changed, 1 insertion(+)
- create mode 100644 user1.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git push origin main
-To ../../../remote.git
-   8452b7f..dd5c74b  main -> main
-[exit 0]
+$ git branch -a
+* main
+  remotes/origin/main
 
-[collaborator] $ git pull --ff-only origin main
-From /tmp/week4-practice-z3s35mex/remote
+
+$ git log --oneline -3
+e47e170 Updated README for pull demonstration
+0e37e2a Initial commit of my GitHub project
+
+
+$ git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+
+
+$ git pull origin main
+From ../remotes/my-github-project
  * branch            main       -> FETCH_HEAD
-   8452b7f..dd5c74b  main       -> origin/main
-Updating 8452b7f..dd5c74b
-Fast-forward
- user1.txt | 1 +
+Already up to date.
+
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+$ echo "This change is made by User 1." >> README.txt
+
+
+
+$ git add README.txt
+
+
+
+$ git commit -m "User 1 updated README"
+[main 108901a] User 1 updated README
  1 file changed, 1 insertion(+)
- create mode 100644 user1.txt
-[exit 0]
 
-[collaborator] $ printf %s 'Contributor two simulation
-' > user2.txt
 
-[exit 0]
+$ git push origin main
+To ../remotes/my-github-project.git
+   e47e170..108901a  main -> main
 
-[collaborator] $ git add -A && git commit -m 'Add contributor two'
-[main 46c60cd] Add contributor two
- 1 file changed, 1 insertion(+)
- create mode 100644 user2.txt
-[exit 0]
 
-[collaborator] $ git push origin main
-To /tmp/week4-practice-z3s35mex/remote.git
-   dd5c74b..46c60cd  main -> main
-[exit 0]
+$ git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
 
-[D:/Full-Stack/Week -4] $ git pull --ff-only origin main && git switch -c feature-login-page
-From ../../../remote
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+$ git pull origin main
+From /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/cloned_repos/../remotes/my-github-project
  * branch            main       -> FETCH_HEAD
-   dd5c74b..46c60cd  main       -> origin/main
-Updating dd5c74b..46c60cd
+   e47e170..108901a  main       -> origin/main
+Updating e47e170..108901a
 Fast-forward
- user2.txt | 1 +
+ README.txt | 1 +
  1 file changed, 1 insertion(+)
- create mode 100644 user2.txt
+
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+$ echo 'print("Changes made by User 2")' >> hello.py
+
+
+
+$ git add hello.py
+
+
+
+$ git commit -m "User 2 updated hello.py"
+[main b6978e2] User 2 updated hello.py
+ 1 file changed, 1 insertion(+)
+
+
+$ git push origin main
+To /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/cloned_repos/../remotes/my-github-project.git
+   108901a..b6978e2  main -> main
+
+
+$ cat hello.py
+print("Hello, Git!")
+
+
+$ git pull origin main
+From ../remotes/my-github-project
+ * branch            main       -> FETCH_HEAD
+   108901a..b6978e2  main       -> origin/main
+Updating 108901a..b6978e2
+Fast-forward
+ hello.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+
+$ cat hello.py
+print("Hello, Git!")
+print("Changes made by User 2")
+
+
+$ git log --oneline -5
+b6978e2 User 2 updated hello.py
+108901a User 1 updated README
+e47e170 Updated README for pull demonstration
+0e37e2a Initial commit of my GitHub project
+
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+$ git switch -c feature-login-page
 Switched to a new branch 'feature-login-page'
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s '<form><input name="username" required></form>
-' > login.html
 
-[exit 0]
+$ git branch
+* feature-login-page
+  main
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Implement login page'
-[feature-login-page b774b27] Implement login page
- 1 file changed, 1 insertion(+)
+
+$ cat > login.html <<'EOF'
+<!DOCTYPE html>
+<html>
+<head><title>Login Page</title></head>
+<body>
+<h2>Login Page</h2>
+<form>
+<label>Username:</label>
+<input type="text" name="username">
+<label>Password:</label>
+<input type="password" name="password">
+<button type="submit">Login</button>
+</form>
+</body>
+</html>
+EOF
+
+
+
+$ git add login.html
+
+
+
+$ git commit -m "Added login page feature"
+[feature-login-page 6d3bf71] Added login page feature
+ 1 file changed, 14 insertions(+)
  create mode 100644 login.html
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git push -u origin feature-login-page
-To ../../../remote.git
+
+$ git push -u origin feature-login-page
+To ../remotes/my-github-project.git
  * [new branch]      feature-login-page -> feature-login-page
 branch 'feature-login-page' set up to track 'origin/feature-login-page'.
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git switch main && git merge --no-ff feature-login-page && git push origin main
+
+$ git branch -a
+* feature-login-page
+  main
+  remotes/origin/feature-login-page
+  remotes/origin/main
+
+
+$ git log --oneline main..feature-login-page
+6d3bf71 Added login page feature
+
+
+$ git diff --stat main...feature-login-page
+ login.html | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+
+$ git log --oneline main..feature-login-page
+6d3bf71 Added login page feature
+
+
+$ git diff main...feature-login-page
+diff --git a/login.html b/login.html
+new file mode 100644
+index 0000000..c47b28d
+--- /dev/null
++++ b/login.html
+@@ -0,0 +1,14 @@
++<!DOCTYPE html>
++<html>
++<head><title>Login Page</title></head>
++<body>
++<h2>Login Page</h2>
++<form>
++<label>Username:</label>
++<input type="text" name="username">
++<label>Password:</label>
++<input type="password" name="password">
++<button type="submit">Login</button>
++</form>
++</body>
++</html>
+
+
+$ grep -n "input" login.html
+8:<input type="text" name="username">
+10:<input type="password" name="password">
+
+
+$ git diff main...feature-login-page -- login.html
+diff --git a/login.html b/login.html
+new file mode 100644
+index 0000000..c47b28d
+--- /dev/null
++++ b/login.html
+@@ -0,0 +1,14 @@
++<!DOCTYPE html>
++<html>
++<head><title>Login Page</title></head>
++<body>
++<h2>Login Page</h2>
++<form>
++<label>Username:</label>
++<input type="text" name="username">
++<label>Password:</label>
++<input type="password" name="password">
++<button type="submit">Login</button>
++</form>
++</body>
++</html>
+
+
+$ sed -i "s/name=\"username\"/name=\"username\" required/; s/name=\"password\"/name=\"password\" required/" login.html
+
+
+
+$ git diff
+diff --git a/login.html b/login.html
+index c47b28d..dd34cd1 100644
+--- a/login.html
++++ b/login.html
+@@ -5,9 +5,9 @@
+ <h2>Login Page</h2>
+ <form>
+ <label>Username:</label>
+-<input type="text" name="username">
++<input type="text" name="username" required>
+ <label>Password:</label>
+-<input type="password" name="password">
++<input type="password" name="password" required>
+ <button type="submit">Login</button>
+ </form>
+ </body>
+
+
+$ git add login.html
+
+
+
+$ git commit -m "Added required validation based on review comment"
+[feature-login-page 05dffeb] Added required validation based on review comment
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+
+$ git push origin feature-login-page
+To ../remotes/my-github-project.git
+   6d3bf71..05dffeb  feature-login-page -> feature-login-page
+
+
+$ git switch main
 Switched to branch 'main'
 Your branch is up to date with 'origin/main'.
+
+
+$ git merge --no-ff feature-login-page -m "Merge feature-login-page"
 Merge made by the 'ort' strategy.
- login.html | 1 +
- 1 file changed, 1 insertion(+)
+ login.html | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
  create mode 100644 login.html
-To ../../../remote.git
-   46c60cd..acec34e  main -> main
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Base content
-' > file.txt
 
-[exit 0]
+$ git push origin main
+To ../remotes/my-github-project.git
+   b6978e2..148c8fb  main -> main
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add conflict sample'
-[main aae6e01] Add conflict sample
- 1 file changed, 1 insertion(+)
- create mode 100644 file.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git push origin main && git switch -c branch-X
-To ../../../remote.git
-   acec34e..aae6e01  main -> main
-Switched to a new branch 'branch-X'
-[exit 0]
+$ git show --stat HEAD
+commit 148c8fb38f6d1772ff31ffb9e41f02e0567ffff5
+Merge: b6978e2 05dffeb
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:24 2026 +0530
 
-[D:/Full-Stack/Week -4] $ printf %s 'Change X
-' > file.txt
+    Merge feature-login-page
 
-[exit 0]
+ login.html | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Change X'
-[branch-X 6e74a5e] Change X
- 1 file changed, 1 insertion(+), 1 deletion(-)
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git push -u origin branch-X
-To ../../../remote.git
- * [new branch]      branch-X -> branch-X
-branch 'branch-X' set up to track 'origin/branch-X'.
-[exit 0]
+$ git log --oneline --graph --all --decorate -7
+*   148c8fb (HEAD -> main, origin/main) Merge feature-login-page
+|\  
+| * 05dffeb (origin/feature-login-page, feature-login-page) Added required validation based on review comment
+| * 6d3bf71 Added login page feature
+|/  
+* b6978e2 User 2 updated hello.py
+* 108901a User 1 updated README
+* e47e170 Updated README for pull demonstration
+* 0e37e2a Initial commit of my GitHub project
 
-[collaborator] $ git pull --ff-only origin main && git switch -c branch-Y
-From /tmp/week4-practice-z3s35mex/remote
+
+$ cat login.html
+<!DOCTYPE html>
+<html>
+<head><title>Login Page</title></head>
+<body>
+<h2>Login Page</h2>
+<form>
+<label>Username:</label>
+<input type="text" name="username" required>
+<label>Password:</label>
+<input type="password" name="password" required>
+<button type="submit">Login</button>
+</form>
+</body>
+</html>
+
+
+$ git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+
+
+$ git pull origin main
+From ../remotes/my-github-project
  * branch            main       -> FETCH_HEAD
-   46c60cd..aae6e01  main       -> origin/main
-Updating 46c60cd..aae6e01
+Already up to date.
+
+
+$ echo "Welcome to our project." > file.txt
+
+
+
+$ git add file.txt
+
+
+
+$ git commit -m "Added file for merge conflict demonstration"
+[main f2385a5] Added file for merge conflict demonstration
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file.txt
+
+
+$ git push origin main
+To ../remotes/my-github-project.git
+   148c8fb..f2385a5  main -> main
+
+
+$ git switch -c branch-x
+Switched to a new branch 'branch-x'
+
+
+$ echo "Welcome to the project from User 1." > file.txt
+
+
+
+$ git add file.txt
+
+
+
+$ git commit -m "User 1 modified file.txt"
+[branch-x bda02ff] User 1 modified file.txt
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+
+$ git push -u origin branch-x
+To ../remotes/my-github-project.git
+ * [new branch]      branch-x -> branch-x
+branch 'branch-x' set up to track 'origin/branch-x'.
+
+
+$ git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+
+
+$ git pull origin main
+From /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/cloned_repos/../remotes/my-github-project
+ * branch            main       -> FETCH_HEAD
+   b6978e2..f2385a5  main       -> origin/main
+Updating b6978e2..f2385a5
 Fast-forward
- file.txt   | 1 +
- login.html | 1 +
- 2 files changed, 2 insertions(+)
+ file.txt   |  1 +
+ login.html | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+)
  create mode 100644 file.txt
  create mode 100644 login.html
-Switched to a new branch 'branch-Y'
-[exit 0]
 
-[collaborator] $ printf %s 'Change Y
-' > file.txt
 
-[exit 0]
+$ git switch -c branch-y
+Switched to a new branch 'branch-y'
 
-[collaborator] $ git add -A && git commit -m 'Change Y'
-[branch-Y f9b7393] Change Y
+
+$ echo "Welcome to the project from User 2." > file.txt
+
+
+
+$ git add file.txt
+
+
+
+$ git commit -m "User 2 modified file.txt"
+[branch-y 1b2bd02] User 2 modified file.txt
  1 file changed, 1 insertion(+), 1 deletion(-)
-[exit 0]
 
-[collaborator] $ git push -u origin branch-Y && git switch main && git merge --no-ff branch-Y && git push origin main
-To /tmp/week4-practice-z3s35mex/remote.git
- * [new branch]      branch-Y -> branch-Y
-branch 'branch-Y' set up to track 'origin/branch-Y'.
+
+$ git push -u origin branch-y
+To /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/cloned_repos/../remotes/my-github-project.git
+ * [new branch]      branch-y -> branch-y
+branch 'branch-y' set up to track 'origin/branch-y'.
+
+
+$ git switch main
 Switched to branch 'main'
 Your branch is up to date with 'origin/main'.
+
+
+$ git merge --no-ff branch-y -m "Merge branch-y"
 Merge made by the 'ort' strategy.
  file.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-To /tmp/week4-practice-z3s35mex/remote.git
-   aae6e01..2a8c813  main -> main
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git fetch origin && git merge origin/main
-From ../../../remote
- * [new branch]      branch-Y   -> origin/branch-Y
-   aae6e01..2a8c813  main       -> origin/main
+
+$ git push origin main
+To /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/cloned_repos/../remotes/my-github-project.git
+   f2385a5..0c0c75b  main -> main
+
+
+$ git fetch origin
+From ../remotes/my-github-project
+ * [new branch]      branch-y   -> origin/branch-y
+   f2385a5..0c0c75b  main       -> origin/main
+
+
+$ git switch branch-x
+Already on 'branch-x'
+Your branch is up to date with 'origin/branch-x'.
+
+
+$ git merge origin/main
 Auto-merging file.txt
 CONFLICT (content): Merge conflict in file.txt
 Automatic merge failed; fix conflicts and then commit the result.
 [exit 1]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Combined changes X and Y
-' > file.txt
 
-[exit 0]
+$ git status
+On branch branch-x
+Your branch is up to date with 'origin/branch-x'.
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Resolve collaboration conflict'
-[branch-X dad6cd2] Resolve collaboration conflict
-[exit 0]
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
 
-[D:/Full-Stack/Week -4] $ git push origin branch-X && git switch main && git pull --ff-only origin main && git merge --no-ff branch-X && git push origin main
-To ../../../remote.git
-   6e74a5e..dad6cd2  branch-X -> branch-X
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   file.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+
+$ cat file.txt
+<<<<<<< HEAD
+Welcome to the project from User 1.
+=======
+Welcome to the project from User 2.
+>>>>>>> origin/main
+
+
+$ echo "Welcome to the project from User 1 and User 2." > file.txt
+
+
+
+$ git add file.txt
+
+
+
+$ git commit -m "Merge main into branch-x and resolve conflict"
+[branch-x 186a96c] Merge main into branch-x and resolve conflict
+
+
+$ git push origin branch-x
+To ../remotes/my-github-project.git
+   bda02ff..186a96c  branch-x -> branch-x
+
+
+$ git diff --stat origin/main...branch-x
+ file.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+
+$ git switch main
 Switched to branch 'main'
 Your branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.
   (use "git pull" to update your local branch)
-From ../../../remote
+
+
+$ git pull origin main
+From ../remotes/my-github-project
  * branch            main       -> FETCH_HEAD
-Updating aae6e01..2a8c813
+Updating f2385a5..0c0c75b
 Fast-forward
  file.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
+
+
+$ git merge --no-ff branch-x -m "Merge branch-x"
 Merge made by the 'ort' strategy.
  file.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-To ../../../remote.git
-   2a8c813..06eaf6e  main -> main
-[exit 0]
+
+
+$ git push origin main
+To ../remotes/my-github-project.git
+   0c0c75b..3f0646c  main -> main
+
+
+$ cat file.txt
+Welcome to the project from User 1 and User 2.
+
+
+$ git log --oneline --graph --all --decorate
+*   3f0646c (HEAD -> main, origin/main, origin/HEAD) Merge branch-x
+|\  
+| *   186a96c (origin/branch-x, branch-x) Merge main into branch-x and resolve conflict
+| |\  
+| |/  
+|/|   
+* |   0c0c75b Merge branch-y
+|\ \  
+| * | 1b2bd02 (origin/branch-y) User 2 modified file.txt
+|/ /  
+| * bda02ff User 1 modified file.txt
+|/  
+* f2385a5 Added file for merge conflict demonstration
+*   148c8fb Merge feature-login-page
+|\  
+| * 05dffeb (origin/feature-login-page, feature-login-page) Added required validation based on review comment
+| * 6d3bf71 Added login page feature
+|/  
+* b6978e2 User 2 updated hello.py
+* 108901a User 1 updated README
+* e47e170 Updated README for pull demonstration
+* 0e37e2a Initial commit of my GitHub project
+
+
+$ git log --oneline --graph --all --decorate -15
+*   3f0646c (HEAD -> main, origin/main, origin/HEAD) Merge branch-x
+|\  
+| *   186a96c (origin/branch-x, branch-x) Merge main into branch-x and resolve conflict
+| |\  
+| |/  
+|/|   
+* |   0c0c75b Merge branch-y
+|\ \  
+| * | 1b2bd02 (origin/branch-y) User 2 modified file.txt
+|/ /  
+| * bda02ff User 1 modified file.txt
+|/  
+* f2385a5 Added file for merge conflict demonstration
+*   148c8fb Merge feature-login-page
+|\  
+| * 05dffeb (origin/feature-login-page, feature-login-page) Added required validation based on review comment
+| * 6d3bf71 Added login page feature
+|/  
+* b6978e2 User 2 updated hello.py
+* 108901a User 1 updated README
+* e47e170 Updated README for pull demonstration
+* 0e37e2a Initial commit of my GitHub project
+
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+$ mkdir -p task5
+
+
+
+$ ls
+README.txt
+cherry_feature.txt
+featureA.txt
+hello.py
+task1
+task2
+task3
+task4
+task5
+

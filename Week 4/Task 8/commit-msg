@@ -1,4 +1,12 @@
 #!/bin/sh
-if [ "$(head -n 1 "$1" | awk '{print length($0)}')" -lt 10 ]; then
-  echo "Commit message must be at least 10 characters"; exit 1
+echo "Running commit-msg hook..."
+message=$(head -n 1 "$1")
+length=${#message}
+if [ "$length" -lt 15 ]; then
+  echo "ERROR: Commit message is too short."
+  echo "Minimum required length: 15 characters."
+  echo "Current length: $length characters."
+  exit 1
 fi
+echo "Commit message validation passed."
+exit 0

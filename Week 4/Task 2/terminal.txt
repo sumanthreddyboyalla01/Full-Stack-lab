@@ -1,128 +1,268 @@
-[D:/Full-Stack/Week -4] $ git switch -c feature-A
-Switched to a new branch 'feature-A'
-[exit 0]
+# Task 2: Branching and merging
+Captured Git command results — isolated local practice, 29 December 2026.
+Prompt display: cse lab@lab 3-10 | BASH | ~/Desktop/fullstack/week4
+GitHub-style remotes are local bare repositories. Directory changes are shown in the DOCX; this text export lists the command results.
 
-[D:/Full-Stack/Week -4] $ printf %s 'Feature A
-' > featureA.txt
+$ ls -R
+.:
+my_first_repo
 
-[exit 0]
+./my_first_repo:
+README.txt
+hello.py
+task1
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add feature A'
-[feature-A 32424b1] Add feature A
+./my_first_repo/task1:
+
+
+$ pwd
+/workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/my_first_repo
+
+
+$ ls
+README.txt
+hello.py
+task1
+
+
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+
+$ git branch
+* master
+
+
+$ git branch feature-A
+
+
+
+$ git switch feature-A
+Switched to branch 'feature-A'
+
+
+$ echo "This is Feature A" > featureA.txt
+
+
+
+$ git add featureA.txt
+
+
+
+$ git commit -m "Added featureA.txt"
+[feature-A 7de0a7e] Added featureA.txt
  1 file changed, 1 insertion(+)
  create mode 100644 featureA.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git switch main
-Switched to branch 'main'
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Main edit
-' > README.txt
+$ git switch master
+Switched to branch 'master'
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Update main README'
-[main 584ac20] Update main README
- 1 file changed, 1 insertion(+), 2 deletions(-)
-[exit 0]
+$ ls
+README.txt
+hello.py
+task1
 
-[D:/Full-Stack/Week -4] $ git merge feature-A
+
+$ echo "Changes made on master branch" >> README.txt
+
+
+
+$ git add README.txt
+
+
+
+$ git commit -m "Updated Week 4 README on master"
+[master 9d0106e] Updated Week 4 README on master
+ 1 file changed, 1 insertion(+)
+
+
+$ git merge feature-A --no-edit
 Merge made by the 'ort' strategy.
  featureA.txt | 1 +
  1 file changed, 1 insertion(+)
  create mode 100644 featureA.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git switch feature-A
-Switched to branch 'feature-A'
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Feature edit
-' > README.txt
+$ git log --oneline --graph --all
+*   d41af38 Merge branch 'feature-A'
+|\  
+| * 7de0a7e Added featureA.txt
+* | 9d0106e Updated Week 4 README on master
+|/  
+* b2abfcf Learning how to unstage files
+* 5ac20a5 Added hello Python program
+* 6d489f0 Updated README with learning details
+* 64db561 Initial commit: Added README file
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Edit README on feature A'
-[feature-A 73e0204] Edit README on feature A
- 1 file changed, 1 insertion(+), 2 deletions(-)
-[exit 0]
+$ ls
+README.txt
+featureA.txt
+hello.py
+task1
 
-[D:/Full-Stack/Week -4] $ git switch main
-Switched to branch 'main'
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Main conflict edit
-' > README.txt
+$ sed -i "1c\This is the master branch version." README.txt
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Edit README on main'
-[main 199f8d5] Edit README on main
+
+$ git add README.txt
+
+
+
+$ git commit -m "Modified Week 4 README on master"
+[master fa313de] Modified Week 4 README on master
  1 file changed, 1 insertion(+), 1 deletion(-)
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git merge feature-A
+
+$ git switch feature-A
+Switched to branch 'feature-A'
+
+
+$ sed -i "1c\This is the feature-A branch version." README.txt
+
+
+
+$ git add README.txt
+
+
+
+$ git commit -m "Modified Week 4 README on feature-A"
+[feature-A c6bfe3e] Modified Week 4 README on feature-A
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+
+$ git switch master
+Switched to branch 'master'
+
+
+$ git merge feature-A
 Auto-merging README.txt
 CONFLICT (content): Merge conflict in README.txt
 Automatic merge failed; fix conflicts and then commit the result.
 [exit 1]
 
-[D:/Full-Stack/Week -4] $ cat README.txt
+
+$ git status
+On branch master
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+
+$ cat README.txt
 <<<<<<< HEAD
-Main conflict edit
+This is the master branch version.
 =======
-Feature edit
+This is the feature-A branch version.
 >>>>>>> feature-A
-[exit 0]
+I am learning Git version control.
+Learning how to unstage files.
+Changes made on master branch
 
-[D:/Full-Stack/Week -4] $ printf %s 'Resolved README from main and feature A
-' > README.txt
 
-[exit 0]
+$ cat > README.txt <<'EOF'
+This repository contains both master and feature-A changes.
+I am learning Git version control.
+Learning how to unstage files.
+Changes made on master branch
+EOF
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Resolve README conflict'
-[main 541fdd5] Resolve README conflict
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git branch -d feature-A && git switch -c feature-B
-Deleted branch feature-A (was 73e0204).
-Switched to a new branch 'feature-B'
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Temporary branch
-' > discard.txt
+$ git add README.txt
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Temporary feature B'
-[feature-B ed64103] Temporary feature B
+
+$ git commit -m "Resolved merge conflict in Week 4 README"
+[master 5cb0aab] Resolved merge conflict in Week 4 README
+
+
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+
+$ git branch feature-B
+
+
+
+$ git switch feature-B
+Switched to branch 'feature-B'
+
+
+$ echo "This is Feature B" > featureB.txt
+
+
+
+$ git add featureB.txt
+
+
+
+$ git commit -m "Added featureB.txt"
+[feature-B 7494759] Added featureB.txt
  1 file changed, 1 insertion(+)
- create mode 100644 discard.txt
-[exit 0]
+ create mode 100644 featureB.txt
 
-[D:/Full-Stack/Week -4] $ git switch main
-Switched to branch 'main'
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git branch -d feature-B
+$ git switch master
+Switched to branch 'master'
+
+
+$ git branch -d feature-B
 error: the branch 'feature-B' is not fully merged
 hint: If you are sure you want to delete it, run 'git branch -D feature-B'
 hint: Disable this message with "git config set advice.forceDeleteBranch false"
 [exit 1]
 
-[D:/Full-Stack/Week -4] $ git branch -D feature-B && git log --oneline --graph --all
-Deleted branch feature-B (was ed64103).
-*   541fdd5 Resolve README conflict
+
+$ git branch -D feature-B
+Deleted branch feature-B (was 7494759).
+
+
+$ git branch
+  feature-A
+* master
+
+
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+
+$ git log --oneline --graph --all --decorate
+*   5cb0aab (HEAD -> master) Resolved merge conflict in Week 4 README
 |\  
-| * 73e0204 Edit README on feature A
-* | 199f8d5 Edit README on main
-* | 07e2049 Merge branch 'feature-A'
+| * c6bfe3e (feature-A) Modified Week 4 README on feature-A
+* | fa313de Modified Week 4 README on master
+* | d41af38 Merge branch 'feature-A'
 |\| 
-| * 32424b1 Add feature A
-* | 584ac20 Update main README
+| * 7de0a7e Added featureA.txt
+* | 9d0106e Updated Week 4 README on master
 |/  
-* cd2c270 Add hello script
-* e0a9868 Update README
-* 2ed6825 Initial README
-[exit 0]
+* b2abfcf Learning how to unstage files
+* 5ac20a5 Added hello Python program
+* 6d489f0 Updated README with learning details
+* 64db561 Initial commit: Added README file
+
+
+$ mkdir -p task2
+
+
+
+$ ls
+README.txt
+featureA.txt
+hello.py
+task1
+task2
+

@@ -1,0 +1,2 @@
+Application dashboard
+Dashboard navigation menu

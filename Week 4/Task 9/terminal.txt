@@ -1,141 +1,355 @@
-[D:/Full-Stack/Week -4] $ git switch -c feature-rebase
-Switched to a new branch 'feature-rebase'
-[exit 0]
+# Task 9: Rebase
+Captured Git command results — isolated local practice, 29 December 2026.
+Prompt display: cse lab@lab 3-10 | BASH | ~/Desktop/fullstack/week4
+GitHub-style remotes are local bare repositories. Directory changes are shown in the DOCX; this text export lists the command results.
 
-[D:/Full-Stack/Week -4] $ printf %s 'One
-' > rebase1.txt
+$ mkdir -p task9
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add rebase one'
-[feature-rebase 821a60c] Add rebase one
+
+$ mkdir rebase-demo
+
+
+
+$ git init -b main
+Initialized empty Git repository in /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/rebase-demo/.git/
+
+
+$ git status
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+
+
+$ echo "# Rebase Demonstration" > README.md
+
+
+
+$ git add README.md
+
+
+
+$ git commit -m "Initial project setup"
+[main (root-commit) c20ce5f] Initial project setup
  1 file changed, 1 insertion(+)
- create mode 100644 rebase1.txt
-[exit 0]
+ create mode 100644 README.md
 
-[D:/Full-Stack/Week -4] $ printf %s 'Two
-' > rebase2.txt
 
-[exit 0]
+$ echo "Project version 1.0" > version.txt
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add rebase two'
-[feature-rebase 19c4763] Add rebase two
+
+
+$ git add version.txt
+
+
+
+$ git commit -m "Added project version"
+[main 955b6f4] Added project version
  1 file changed, 1 insertion(+)
- create mode 100644 rebase2.txt
-[exit 0]
+ create mode 100644 version.txt
 
-[D:/Full-Stack/Week -4] $ git switch main
+
+$ git log --oneline
+955b6f4 Added project version
+c20ce5f Initial project setup
+
+
+$ git switch -c feature-branch
+Switched to a new branch 'feature-branch'
+
+
+$ echo "User login feature" > login.txt
+
+
+
+$ git add login.txt
+
+
+
+$ git commit -m "Added login feature"
+[feature-branch 1f4b7d6] Added login feature
+ 1 file changed, 1 insertion(+)
+ create mode 100644 login.txt
+
+
+$ echo "User registration feature" > registration.txt
+
+
+
+$ git add registration.txt
+
+
+
+$ git commit -m "Added registration feature"
+[feature-branch 5ae244a] Added registration feature
+ 1 file changed, 1 insertion(+)
+ create mode 100644 registration.txt
+
+
+$ git log --oneline
+5ae244a Added registration feature
+1f4b7d6 Added login feature
+955b6f4 Added project version
+c20ce5f Initial project setup
+
+
+$ git switch main
 Switched to branch 'main'
-Your branch is ahead of 'origin/main' by 10 commits.
-  (use "git push" to publish your local commits)
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Main advances
-' > main.txt
 
-[exit 0]
+$ echo "Database configuration" > database.txt
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Advance main'
-[main 886fcb6] Advance main
+
+
+$ git add database.txt
+
+
+
+$ git commit -m "Added database configuration"
+[main 82df385] Added database configuration
  1 file changed, 1 insertion(+)
- create mode 100644 main.txt
-[exit 0]
+ create mode 100644 database.txt
 
-[D:/Full-Stack/Week -4] $ git switch feature-rebase && git log -3 --oneline && git rebase main && git log -3 --oneline
-Switched to branch 'feature-rebase'
-19c4763 Add rebase two
-821a60c Add rebase one
-190b971 Add clean JavaScript file
+
+$ git log --oneline --graph --all --decorate
+* 5ae244a (feature-branch) Added registration feature
+* 1f4b7d6 Added login feature
+| * 82df385 (HEAD -> main) Added database configuration
+|/  
+* 955b6f4 Added project version
+* c20ce5f Initial project setup
+
+
+$ git switch feature-branch
+Switched to branch 'feature-branch'
+
+
+$ git rebase main
 Rebasing (1/2)
 Rebasing (2/2)
-Successfully rebased and updated refs/heads/feature-rebase.
-bcb6c69 Add rebase two
-4d5d1cc Add rebase one
-886fcb6 Advance main
-[exit 0]
+Successfully rebased and updated refs/heads/feature-branch.
 
-[D:/Full-Stack/Week -4] $ printf %s 'WIP 0
-' > wip0.txt
 
-[exit 0]
+$ git log --oneline --graph --all --decorate
+* 6f84084 (HEAD -> feature-branch) Added registration feature
+* 81cacc1 Added login feature
+* 82df385 (main) Added database configuration
+* 955b6f4 Added project version
+* c20ce5f Initial project setup
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Work in progress 0'
-[feature-rebase 0d34ec0] Work in progress 0
- 1 file changed, 1 insertion(+)
- create mode 100644 wip0.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'WIP 1
-' > wip1.txt
+$ git log --oneline --graph --all --decorate
+* 6f84084 (HEAD -> feature-branch) Added registration feature
+* 81cacc1 Added login feature
+* 82df385 (main) Added database configuration
+* 955b6f4 Added project version
+* c20ce5f Initial project setup
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Work in progress 1'
-[feature-rebase fc860d3] Work in progress 1
- 1 file changed, 1 insertion(+)
- create mode 100644 wip1.txt
-[exit 0]
-
-[D:/Full-Stack/Week -4] $ printf %s 'WIP 2
-' > wip2.txt
-
-[exit 0]
-
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Work in progress 2'
-[feature-rebase 1646937] Work in progress 2
- 1 file changed, 1 insertion(+)
- create mode 100644 wip2.txt
-[exit 0]
-
-[D:/Full-Stack/Week -4] $ printf %s 'WIP 3
-' > wip3.txt
-
-[exit 0]
-
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Work in progress 3'
-[feature-rebase 9929e6d] Work in progress 3
- 1 file changed, 1 insertion(+)
- create mode 100644 wip3.txt
-[exit 0]
-
-[D:/Full-Stack/Week -4] $ git rebase -i HEAD~4 && git log -6 --oneline
-Rebasing (1/4)
-Rebasing (2/4)
-[detached HEAD 34105a5] Work in progress 1
- Date: Tue Dec 29 07:45:38 2026 +0000
- 2 files changed, 2 insertions(+)
- create mode 100644 wip0.txt
- create mode 100644 wip1.txt
-Rebasing (3/4)
-[detached HEAD 95ad471] Add final rebase example
- Date: Tue Dec 29 07:45:38 2026 +0000
- 1 file changed, 1 insertion(+)
- create mode 100644 wip2.txt
-Rebasing (4/4)
-Successfully rebased and updated refs/heads/feature-rebase.
-95ad471 Add final rebase example
-34105a5 Work in progress 1
-bcb6c69 Add rebase two
-4d5d1cc Add rebase one
-886fcb6 Advance main
-190b971 Add clean JavaScript file
-[exit 0]
-
-[D:/Full-Stack/Week -4] $ git switch main && git merge --ff-only feature-rebase && git status --short
+$ git switch main
 Switched to branch 'main'
-Your branch is ahead of 'origin/main' by 11 commits.
-  (use "git push" to publish your local commits)
-Updating 886fcb6..95ad471
+
+
+$ git merge --ff-only feature-branch
+Updating 82df385..6f84084
 Fast-forward
- rebase1.txt | 1 +
- rebase2.txt | 1 +
- wip0.txt    | 1 +
- wip1.txt    | 1 +
- wip2.txt    | 1 +
- 5 files changed, 5 insertions(+)
- create mode 100644 rebase1.txt
- create mode 100644 rebase2.txt
- create mode 100644 wip0.txt
- create mode 100644 wip1.txt
- create mode 100644 wip2.txt
-[exit 0]
+ login.txt        | 1 +
+ registration.txt | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 login.txt
+ create mode 100644 registration.txt
+
+
+$ git log --oneline --graph --all --decorate
+* 6f84084 (HEAD -> main, feature-branch) Added registration feature
+* 81cacc1 Added login feature
+* 82df385 Added database configuration
+* 955b6f4 Added project version
+* c20ce5f Initial project setup
+
+
+$ git switch -c interactive-feature
+Switched to a new branch 'interactive-feature'
+
+
+$ echo "Application dashboard" > dashboard.txt
+
+
+
+$ git add dashboard.txt
+
+
+
+$ git commit -m "dashboard"
+[interactive-feature 027cb41] dashboard
+ 1 file changed, 1 insertion(+)
+ create mode 100644 dashboard.txt
+
+
+$ echo "Dashboard navigation menu" >> dashboard.txt
+
+
+
+$ git add dashboard.txt
+
+
+
+$ git commit -m "small update"
+[interactive-feature aab3fcb] small update
+ 1 file changed, 1 insertion(+)
+
+
+$ echo "Application documentation" > docs.txt
+
+
+
+$ git add docs.txt
+
+
+
+$ git commit -m "docs"
+[interactive-feature a653e40] docs
+ 1 file changed, 1 insertion(+)
+ create mode 100644 docs.txt
+
+
+$ echo "Application settings" > settings.txt
+
+
+
+$ git add settings.txt
+
+
+
+$ git commit -m "Added settings feature"
+[interactive-feature 441f895] Added settings feature
+ 1 file changed, 1 insertion(+)
+ create mode 100644 settings.txt
+
+
+$ echo "Unnecessary temporary content" > temp.txt
+
+
+
+$ git add temp.txt
+
+
+
+$ git commit -m "Temporary testing file"
+[interactive-feature fea360a] Temporary testing file
+ 1 file changed, 1 insertion(+)
+ create mode 100644 temp.txt
+
+
+$ git log --oneline -5
+fea360a Temporary testing file
+441f895 Added settings feature
+a653e40 docs
+aab3fcb small update
+027cb41 dashboard
+
+
+$ cat > edit-todo.sh <<'EOF'
+#!/bin/sh
+sed -i "2s/^pick /fixup /; 5s/^pick /drop /" "$1"
+EOF
+
+
+
+$ chmod +x edit-todo.sh
+
+
+
+$ GIT_SEQUENCE_EDITOR=./edit-todo.sh git rebase -i HEAD~5
+Rebasing (2/5)
+Rebasing (3/5)
+Rebasing (4/5)
+Rebasing (5/5)
+Successfully rebased and updated refs/heads/interactive-feature.
+
+
+$ git log --oneline -3
+4e5cfbe Added settings feature
+350de62 docs
+9e7b5a9 dashboard
+
+
+$ ls
+README.md
+dashboard.txt
+database.txt
+docs.txt
+edit-todo.sh
+login.txt
+registration.txt
+settings.txt
+version.txt
+
+
+$ cat dashboard.txt
+Application dashboard
+Dashboard navigation menu
+
+
+$ ls temp.txt
+ls: cannot access 'temp.txt': No such file or directory
+[exit 2]
+
+
+$ rm edit-todo.sh
+
+
+
+$ git switch main
+Switched to branch 'main'
+
+
+$ git merge --ff-only interactive-feature
+Updating 6f84084..4e5cfbe
+Fast-forward
+ dashboard.txt | 2 ++
+ docs.txt      | 1 +
+ settings.txt  | 1 +
+ 3 files changed, 4 insertions(+)
+ create mode 100644 dashboard.txt
+ create mode 100644 docs.txt
+ create mode 100644 settings.txt
+
+
+$ git log --oneline --graph --all --decorate
+* 4e5cfbe (HEAD -> main, interactive-feature) Added settings feature
+* 350de62 docs
+* 9e7b5a9 dashboard
+* 6f84084 (feature-branch) Added registration feature
+* 81cacc1 Added login feature
+* 82df385 Added database configuration
+* 955b6f4 Added project version
+* c20ce5f Initial project setup
+
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+
+
+$ mkdir -p task9
+
+
+
+$ ls
+README.txt
+cherry_feature.txt
+featureA.txt
+hello.py
+task1
+task2
+task3
+task4
+task5
+task6
+task7
+task8
+task9
+

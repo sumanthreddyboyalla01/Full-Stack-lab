@@ -1,157 +1,614 @@
-[D:/Full-Stack/Week -4] $ git log --oneline --graph --decorate --all && git log -1 --stat
-*   541fdd5 (HEAD -> main) Resolve README conflict
+# Task 3: Git history
+Captured Git command results — isolated local practice, 29 December 2026.
+Prompt display: cse lab@lab 3-10 | BASH | ~/Desktop/fullstack/week4
+GitHub-style remotes are local bare repositories. Directory changes are shown in the DOCX; this text export lists the command results.
+
+$ pwd
+/workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/my_first_repo
+
+
+$ ls
+README.txt
+featureA.txt
+hello.py
+task1
+task2
+
+
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+
+$ git branch
+  feature-A
+* master
+
+
+$ mkdir -p task3
+
+
+
+$ git log --oneline
+5cb0aab Resolved merge conflict in Week 4 README
+fa313de Modified Week 4 README on master
+c6bfe3e Modified Week 4 README on feature-A
+d41af38 Merge branch 'feature-A'
+7de0a7e Added featureA.txt
+9d0106e Updated Week 4 README on master
+b2abfcf Learning how to unstage files
+5ac20a5 Added hello Python program
+6d489f0 Updated README with learning details
+64db561 Initial commit: Added README file
+
+
+$ git log --oneline --graph --all
+*   5cb0aab Resolved merge conflict in Week 4 README
 |\  
-| * 73e0204 Edit README on feature A
-* | 199f8d5 Edit README on main
-* | 07e2049 Merge branch 'feature-A'
+| * c6bfe3e Modified Week 4 README on feature-A
+* | fa313de Modified Week 4 README on master
+* | d41af38 Merge branch 'feature-A'
 |\| 
-| * 32424b1 Add feature A
-* | 584ac20 Update main README
+| * 7de0a7e Added featureA.txt
+* | 9d0106e Updated Week 4 README on master
 |/  
-* cd2c270 Add hello script
-* e0a9868 Update README
-* 2ed6825 Initial README
-commit 541fdd5ba560f27bb39c03ed369eeff84c0a5234
-Merge: 199f8d5 73e0204
-Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@users.noreply.github.com>
-Date:   Tue Dec 29 07:45:32 2026 +0000
+* b2abfcf Learning how to unstage files
+* 5ac20a5 Added hello Python program
+* 6d489f0 Updated README with learning details
+* 64db561 Initial commit: Added README file
 
-    Resolve README conflict
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Revert this
-' > revert.txt
+$ git log --oneline --graph --all --decorate
+*   5cb0aab (HEAD -> master) Resolved merge conflict in Week 4 README
+|\  
+| * c6bfe3e (feature-A) Modified Week 4 README on feature-A
+* | fa313de Modified Week 4 README on master
+* | d41af38 Merge branch 'feature-A'
+|\| 
+| * 7de0a7e Added featureA.txt
+* | 9d0106e Updated Week 4 README on master
+|/  
+* b2abfcf Learning how to unstage files
+* 5ac20a5 Added hello Python program
+* 6d489f0 Updated README with learning details
+* 64db561 Initial commit: Added README file
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add revert example'
-[main e4e0c54] Add revert example
+$ git log --stat
+commit 5cb0aab90cca4978da8bf4f823b881eab5259a33
+Merge: fa313de c6bfe3e
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:22 2026 +0530
+
+    Resolved merge conflict in Week 4 README
+
+commit fa313de4551ce9eb6fc6f6a4e9a14cf650e9090d
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:22 2026 +0530
+
+    Modified Week 4 README on master
+
+ README.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit c6bfe3e20aa487920d8ddf064ab4b869fdf38984
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:22 2026 +0530
+
+    Modified Week 4 README on feature-A
+
+ README.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit d41af38ca08a112e5b056528f661a929941028b5
+Merge: 9d0106e 7de0a7e
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:21 2026 +0530
+
+    Merge branch 'feature-A'
+
+commit 7de0a7e0edca8929a93504531bcc07591abb87c9
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:21 2026 +0530
+
+    Added featureA.txt
+
+ featureA.txt | 1 +
  1 file changed, 1 insertion(+)
- create mode 100644 revert.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git revert --no-edit HEAD && git log -2 --oneline
-[main 3877424] Revert "Add revert example"
- Date: Tue Dec 29 07:45:32 2026 +0000
+commit 9d0106ec18025fd4c12ad6979b60f96251e5e4c9
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:21 2026 +0530
+
+    Updated Week 4 README on master
+
+ README.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit b2abfcf0504c4b4de7f6230ca309384ed5dccf99
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:21 2026 +0530
+
+    Learning how to unstage files
+
+ README.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 5ac20a502a2dc3c7b2b5718de948cb483c73e76c
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:21 2026 +0530
+
+    Added hello Python program
+
+ hello.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 6d489f0307fb48f14f878f5891fd3218dec95e86
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:21 2026 +0530
+
+    Updated README with learning details
+
+ README.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 64db5610c9ee96423ae512ac8a997e07ca6d2ded
+Author: Boyalla Sumanth Reddy <sumanthreddyboyalla01@gmail.com>
+Date:   Tue Dec 29 16:21:21 2026 +0530
+
+    Initial commit: Added README file
+
+ README.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+
+$ echo "This change will be reverted." >> README.txt
+
+
+
+$ cat README.txt
+This repository contains both master and feature-A changes.
+I am learning Git version control.
+Learning how to unstage files.
+Changes made on master branch
+This change will be reverted.
+
+
+$ git add README.txt
+
+
+
+$ git commit -m "Added temporary change for revert"
+[master e2b9657] Added temporary change for revert
+ 1 file changed, 1 insertion(+)
+
+
+$ git log --oneline -3
+e2b9657 Added temporary change for revert
+5cb0aab Resolved merge conflict in Week 4 README
+fa313de Modified Week 4 README on master
+
+
+$ git revert HEAD --no-edit
+[master 4c322ee] Revert "Added temporary change for revert"
+ Date: Tue Dec 29 16:21:22 2026 +0530
  1 file changed, 1 deletion(-)
- delete mode 100644 revert.txt
-3877424 Revert "Add revert example"
-e4e0c54 Add revert example
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git switch -c reset-demo
+
+$ cat README.txt
+This repository contains both master and feature-A changes.
+I am learning Git version control.
+Learning how to unstage files.
+Changes made on master branch
+
+
+$ git log --oneline -3
+4c322ee Revert "Added temporary change for revert"
+e2b9657 Added temporary change for revert
+5cb0aab Resolved merge conflict in Week 4 README
+
+
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+
+$ git switch -c reset-demo
 Switched to a new branch 'reset-demo'
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Change 1
-' > reset1.txt
 
-[exit 0]
+$ echo "Commit 1" > reset_demo.txt
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Reset demonstration 1'
-[reset-demo f191178] Reset demonstration 1
+
+
+$ git add reset_demo.txt
+
+
+
+$ git commit -m "Reset demo commit 1"
+[reset-demo 340e507] Reset demo commit 1
  1 file changed, 1 insertion(+)
- create mode 100644 reset1.txt
-[exit 0]
+ create mode 100644 reset_demo.txt
 
-[D:/Full-Stack/Week -4] $ printf %s 'Change 2
-' > reset2.txt
 
-[exit 0]
+$ echo "Commit 2" >> reset_demo.txt
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Reset demonstration 2'
-[reset-demo de40e73] Reset demonstration 2
+
+
+$ git add reset_demo.txt
+
+
+
+$ git commit -m "Reset demo commit 2"
+[reset-demo 747dd8a] Reset demo commit 2
  1 file changed, 1 insertion(+)
- create mode 100644 reset2.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Change 3
-' > reset3.txt
 
-[exit 0]
+$ echo "Commit 3" >> reset_demo.txt
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Reset demonstration 3'
-[reset-demo 2573022] Reset demonstration 3
+
+
+$ git add reset_demo.txt
+
+
+
+$ git commit -m "Reset demo commit 3"
+[reset-demo a31b258] Reset demo commit 3
  1 file changed, 1 insertion(+)
- create mode 100644 reset3.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Change 4
-' > reset4.txt
 
-[exit 0]
+$ echo "Commit 4" >> reset_demo.txt
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Reset demonstration 4'
-[reset-demo 7845c81] Reset demonstration 4
+
+
+$ git add reset_demo.txt
+
+
+
+$ git commit -m "Reset demo commit 4"
+[reset-demo fc502f7] Reset demo commit 4
  1 file changed, 1 insertion(+)
- create mode 100644 reset4.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git reset --soft HEAD~1 && git status --short
-A  reset4.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git reset --mixed HEAD~1 && git status --short
-?? reset3.txt
-?? reset4.txt
-[exit 0]
+$ git log --oneline -4
+fc502f7 Reset demo commit 4
+a31b258 Reset demo commit 3
+747dd8a Reset demo commit 2
+340e507 Reset demo commit 1
 
-[D:/Full-Stack/Week -4] $ git reset --hard HEAD~1 && git status --short
-HEAD is now at f191178 Reset demonstration 1
-?? reset3.txt
-?? reset4.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git clean -f && git switch main && git branch -D reset-demo
-Removing reset3.txt
-Removing reset4.txt
-Switched to branch 'main'
-Deleted branch reset-demo (was f191178).
-[exit 0]
+$ cat reset_demo.txt
+Commit 1
+Commit 2
+Commit 3
+Commit 4
 
-[D:/Full-Stack/Week -4] $ git switch -c feature-C
-Switched to a new branch 'feature-C'
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s 'Cherry-pick demo
-' > cherry.txt
+$ git reset --soft HEAD~1
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add cherry example'
-[feature-C ef7bfed] Add cherry example
+
+$ git status
+On branch reset-demo
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   reset_demo.txt
+
+
+
+$ git diff --staged
+diff --git a/reset_demo.txt b/reset_demo.txt
+index 8cd9b86..25d1ade 100644
+--- a/reset_demo.txt
++++ b/reset_demo.txt
+@@ -1,3 +1,4 @@
+ Commit 1
+ Commit 2
+ Commit 3
++Commit 4
+
+
+$ git log --oneline -4
+a31b258 Reset demo commit 3
+747dd8a Reset demo commit 2
+340e507 Reset demo commit 1
+4c322ee Revert "Added temporary change for revert"
+
+
+$ cat reset_demo.txt
+Commit 1
+Commit 2
+Commit 3
+Commit 4
+
+
+$ git reset --mixed HEAD~1
+Unstaged changes after reset:
+M	reset_demo.txt
+
+
+$ git status
+On branch reset-demo
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   reset_demo.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+
+$ git diff
+diff --git a/reset_demo.txt b/reset_demo.txt
+index 4afbde2..25d1ade 100644
+--- a/reset_demo.txt
++++ b/reset_demo.txt
+@@ -1,2 +1,4 @@
+ Commit 1
+ Commit 2
++Commit 3
++Commit 4
+
+
+$ git log --oneline -4
+747dd8a Reset demo commit 2
+340e507 Reset demo commit 1
+4c322ee Revert "Added temporary change for revert"
+e2b9657 Added temporary change for revert
+
+
+$ cat reset_demo.txt
+Commit 1
+Commit 2
+Commit 3
+Commit 4
+
+
+$ git branch --show-current
+reset-demo
+
+
+$ git reset --hard HEAD~1
+HEAD is now at 340e507 Reset demo commit 1
+
+
+$ git status
+On branch reset-demo
+nothing to commit, working tree clean
+
+
+$ git log --oneline -4
+340e507 Reset demo commit 1
+4c322ee Revert "Added temporary change for revert"
+e2b9657 Added temporary change for revert
+5cb0aab Resolved merge conflict in Week 4 README
+
+
+$ cat reset_demo.txt
+Commit 1
+
+
+$ git switch master
+Switched to branch 'master'
+
+
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+
+$ git switch -c cherry-feature
+Switched to a new branch 'cherry-feature'
+
+
+$ echo "This is a cherry-pick feature." > cherry_feature.txt
+
+
+
+$ git add cherry_feature.txt
+
+
+
+$ git commit -m "Added cherry-pick feature"
+[cherry-feature 8b22094] Added cherry-pick feature
  1 file changed, 1 insertion(+)
- create mode 100644 cherry.txt
-[exit 0]
+ create mode 100644 cherry_feature.txt
 
-[D:/Full-Stack/Week -4] $ git rev-parse --short HEAD
-ef7bfed
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git switch main && git cherry-pick ef7bfed
-Switched to branch 'main'
-[main ef7bfed] Add cherry example
- Date: Tue Dec 29 07:45:33 2026 +0000
+$ git log --oneline -1
+8b22094 Added cherry-pick feature
+
+
+$ echo "This feature should not be cherry-picked." > extra_feature.txt
+
+
+
+$ git add extra_feature.txt
+
+
+
+$ git commit -m "Added extra feature"
+[cherry-feature 54d9474] Added extra feature
  1 file changed, 1 insertion(+)
- create mode 100644 cherry.txt
-[exit 0]
+ create mode 100644 extra_feature.txt
 
-[D:/Full-Stack/Week -4] $ printf 'Stashed line\n' >> README.txt && git stash push -m 'Practice stash' && git switch feature-C && git switch main && git stash pop && git status --short
-Saved working directory and index state On main: Practice stash
-Switched to branch 'feature-C'
-Switched to branch 'main'
-On branch main
+
+$ git switch master
+Switched to branch 'master'
+
+
+$ ls
+README.txt
+featureA.txt
+hello.py
+task1
+task2
+task3
+
+
+$ git switch master
+Already on 'master'
+
+
+$ git cherry-pick 8b22094
+[master 8b22094] Added cherry-pick feature
+ Date: Tue Dec 29 16:21:22 2026 +0530
+ 1 file changed, 1 insertion(+)
+ create mode 100644 cherry_feature.txt
+
+
+$ ls
+README.txt
+cherry_feature.txt
+featureA.txt
+hello.py
+task1
+task2
+task3
+
+
+$ git log --oneline --graph --all --decorate
+* 54d9474 (cherry-feature) Added extra feature
+* 8b22094 (HEAD -> master) Added cherry-pick feature
+| * 340e507 (reset-demo) Reset demo commit 1
+|/  
+* 4c322ee Revert "Added temporary change for revert"
+* e2b9657 Added temporary change for revert
+*   5cb0aab Resolved merge conflict in Week 4 README
+|\  
+| * c6bfe3e (feature-A) Modified Week 4 README on feature-A
+* | fa313de Modified Week 4 README on master
+* | d41af38 Merge branch 'feature-A'
+|\| 
+| * 7de0a7e Added featureA.txt
+* | 9d0106e Updated Week 4 README on master
+|/  
+* b2abfcf Learning how to unstage files
+* 5ac20a5 Added hello Python program
+* 6d489f0 Updated README with learning details
+* 64db561 Initial commit: Added README file
+
+
+$ echo "This is unfinished work for stash demonstration." >> README.txt
+
+
+
+$ git status
+On branch master
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
 	modified:   README.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
-Dropped refs/stash@{0} (e61d0e6129e8690ed4f6de0a09a2d5b3b4abf63e)
- M README.txt
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Apply stashed README'
-[main 8452b7f] Apply stashed README
+
+$ git diff
+diff --git a/README.txt b/README.txt
+index c4d08df..88fc10b 100644
+--- a/README.txt
++++ b/README.txt
+@@ -2,3 +2,4 @@ This repository contains both master and feature-A changes.
+ I am learning Git version control.
+ Learning how to unstage files.
+ Changes made on master branch
++This is unfinished work for stash demonstration.
+
+
+$ git stash push -m "Week 4 unfinished README changes"
+Saved working directory and index state On master: Week 4 unfinished README changes
+
+
+$ git stash list
+stash@{0}: On master: Week 4 unfinished README changes
+
+
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+
+$ cat README.txt
+This repository contains both master and feature-A changes.
+I am learning Git version control.
+Learning how to unstage files.
+Changes made on master branch
+
+
+$ cat README.txt
+This repository contains both master and feature-A changes.
+I am learning Git version control.
+Learning how to unstage files.
+Changes made on master branch
+
+
+$ git switch -c stash-feature
+Switched to a new branch 'stash-feature'
+
+
+$ echo "Working on another feature." > stash_feature.txt
+
+
+
+$ git add stash_feature.txt
+
+
+
+$ git commit -m "Added stash feature"
+[stash-feature b25f599] Added stash feature
  1 file changed, 1 insertion(+)
-[exit 0]
+ create mode 100644 stash_feature.txt
+
+
+$ git switch master
+Switched to branch 'master'
+
+
+$ git stash pop
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (8ceef8a19af528a2efd2050fa9850a800ac4b45e)
+
+
+$ cat README.txt
+This repository contains both master and feature-A changes.
+I am learning Git version control.
+Learning how to unstage files.
+Changes made on master branch
+This is unfinished work for stash demonstration.
+
+
+$ cat README.txt
+This repository contains both master and feature-A changes.
+I am learning Git version control.
+Learning how to unstage files.
+Changes made on master branch
+This is unfinished work for stash demonstration.
+
+
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+
+$ git stash list
+
+
+
+$ git add README.txt
+
+
+
+$ git commit -m "Completed stash demonstration"
+[master 4641eec] Completed stash demonstration
+ 1 file changed, 1 insertion(+)
+

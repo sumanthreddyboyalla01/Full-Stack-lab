@@ -1,44 +1,241 @@
-[D:/Full-Stack/Week -4] $ printf %s debug > debug.log
+# Task 6: GitHub best practices / ignore patterns
+Captured Git command results — isolated local practice, 29 December 2026.
+Prompt display: cse lab@lab 3-10 | BASH | ~/Desktop/fullstack/week4
+GitHub-style remotes are local bare repositories. Directory changes are shown in the DOCX; this text export lists the command results.
 
-[exit 0]
+$ git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
 
-[D:/Full-Stack/Week -4] $ printf %s cache > __pycache__/demo.pyc
 
-[exit 0]
+$ cat > ISSUES.md <<'EOF'
+# Local practice issue list
+- [ ] #4 Implement user registration
+- [ ] #5 Fix database connection bug
+- [ ] #6 Improve login page design
+EOF
 
-[D:/Full-Stack/Week -4] $ printf %s generated > node_modules/pkg/index.js
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s generated > target/demo.class
+$ cat ISSUES.md
+# Local practice issue list
+- [ ] #4 Implement user registration
+- [ ] #5 Fix database connection bug
+- [ ] #6 Improve login page design
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git status --short
+$ git add ISSUES.md
+
+
+
+$ git commit -m "Create local practice issue list"
+[main de0c51a] Create local practice issue list
+ 1 file changed, 4 insertions(+)
+ create mode 100644 ISSUES.md
+
+
+$ cat > PROJECT.md <<'EOF'
+# Local practice project board
+## To Do
+- #5 Fix database connection bug
+- #6 Improve login page design
+## In Progress
+- #4 Implement user registration
+## Done
+- None
+EOF
+
+
+
+$ cat PROJECT.md
+# Local practice project board
+## To Do
+- #5 Fix database connection bug
+- #6 Improve login page design
+## In Progress
+- #4 Implement user registration
+## Done
+- None
+
+
+$ git add PROJECT.md
+
+
+
+$ git commit -m "Track local project status"
+[main 0e8ef0b] Track local project status
+ 1 file changed, 8 insertions(+)
+ create mode 100644 PROJECT.md
+
+
+$ git switch main
+Already on 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+
+$ git pull origin main
+From ../remotes/my-github-project
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+
+$ cat > registration.html <<'EOF'
+<!DOCTYPE html>
+<html><body><h2>Register</h2><form><input name="username" required><input type="password" required><button>Register</button></form></body></html>
+EOF
+
+
+
+$ git add registration.html
+
+
+
+$ git commit -m "Implemented registration page. Closes #4"
+[main ed0b319] Implemented registration page. Closes #4
+ 1 file changed, 2 insertions(+)
+ create mode 100644 registration.html
+
+
+$ git push origin main
+To ../remotes/my-github-project.git
+   3f0646c..ed0b319  main -> main
+
+
+$ mkdir gitignore-demo
+
+
+
+$ git init -b main
+Initialized empty Git repository in /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/gitignore-demo/.git/
+
+
+$ echo 'print("Hello Git")' > app.py
+
+
+
+$ echo "Application log" > app.log
+
+
+
+$ echo "Error log" > error.log
+
+
+
+$ mkdir __pycache__
+
+
+
+$ echo "Temporary cache" > __pycache__/app.pyc
+
+
+
+$ mkdir target
+
+
+
+$ echo "Build artifact" > target/output.class
+
+
+
+$ mkdir node_modules
+
+
+
+$ echo "Temporary dependency" > node_modules/package.js
+
+
+
+$ ls -a
+.
+..
+.git
+__pycache__
+app.log
+app.py
+error.log
+node_modules
+target
+
+
+$ git status --short
 ?? __pycache__/
-?? debug.log
+?? app.log
+?? app.py
+?? error.log
 ?? node_modules/
 ?? target/
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ printf %s '*.log
+
+$ cat > .gitignore <<'EOF'
+*.log
 __pycache__/
-node_modules/
 target/
-' > .gitignore
+node_modules/
+EOF
 
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git status --short && git check-ignore debug.log __pycache__/demo.pyc node_modules/pkg/index.js target/demo.class
+
+$ cat .gitignore
+*.log
+__pycache__/
+target/
+node_modules/
+
+
+$ git status --short
 ?? .gitignore
-debug.log
-__pycache__/demo.pyc
-node_modules/pkg/index.js
-target/demo.class
-[exit 0]
+?? app.py
 
-[D:/Full-Stack/Week -4] $ git add -A && git commit -m 'Add ignore patterns'
-[main 19e54ff] Add ignore patterns
- 1 file changed, 4 insertions(+)
+
+$ git status --short --ignored
+?? .gitignore
+?? app.py
+!! __pycache__/
+!! app.log
+!! error.log
+!! node_modules/
+!! target/
+
+
+$ git check-ignore -v app.log
+.gitignore:1:*.log	app.log
+
+
+$ git add .gitignore app.py
+
+
+
+$ git commit -m "Added source file and gitignore rules"
+[main (root-commit) 871419f] Added source file and gitignore rules
+ 2 files changed, 5 insertions(+)
  create mode 100644 .gitignore
-[exit 0]
+ create mode 100644 app.py
+
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+
+
+$ git ls-files
+.gitignore
+app.py
+
+
+$ mkdir -p task6
+
+
+
+$ ls
+README.txt
+cherry_feature.txt
+featureA.txt
+hello.py
+task1
+task2
+task3
+task4
+task5
+task6
+

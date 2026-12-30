@@ -1,2 +1,3 @@
-Resolved README from main and feature A
-Stashed line
+This is my first Git repository.
+I am learning Git version control.
+Learning how to unstage files.

@@ -1,27 +1,212 @@
-[.] $ git init --bare --initial-branch=main remote.git
-Initialized empty Git repository in /tmp/week4-practice-z3s35mex/remote.git/
-[exit 0]
+# Task 4: Remote operations
+Captured Git command results — isolated local practice, 29 December 2026.
+Prompt display: cse lab@lab 3-10 | BASH | ~/Desktop/fullstack/week4
+GitHub-style remotes are local bare repositories. Directory changes are shown in the DOCX; this text export lists the command results.
 
-[D:/Full-Stack/Week -4] $ git remote add origin ../../../remote.git && git remote -v && git push -u origin main
-origin	../../../remote.git (fetch)
-origin	../../../remote.git (push)
-To ../../../remote.git
+$ mkdir -p remotes
+
+
+
+$ git init --bare -b main remotes/my-github-project.git
+Initialized empty Git repository in /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/remotes/my-github-project.git/
+
+
+$ git --git-dir=remotes/my-github-project.git symbolic-ref HEAD
+refs/heads/main
+
+
+$ ls remotes
+my-github-project.git
+
+
+$ mkdir -p github-lab/my_first_repo
+
+
+
+$ cp my_first_repo/README.txt github-lab/my_first_repo/
+
+
+
+$ cp my_first_repo/hello.py github-lab/my_first_repo/
+
+
+
+$ git init -b main
+Initialized empty Git repository in /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/my_first_repo/.git/
+
+
+$ git branch --show-current
+main
+
+
+$ git add README.txt hello.py
+
+
+
+$ git commit -m "Initial commit of my GitHub project"
+[main (root-commit) 0e37e2a] Initial commit of my GitHub project
+ 2 files changed, 6 insertions(+)
+ create mode 100644 README.txt
+ create mode 100644 hello.py
+
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+
+
+$ git log --oneline
+0e37e2a Initial commit of my GitHub project
+
+
+$ git remote add origin ../remotes/my-github-project.git
+
+
+
+$ git remote -v
+origin	../remotes/my-github-project.git (fetch)
+origin	../remotes/my-github-project.git (push)
+
+
+$ git push -u origin main
+To ../remotes/my-github-project.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
-[exit 0]
 
-[.] $ git clone remote.git collaborator && ls collaborator
-Cloning into 'collaborator'...
+
+$ git branch -vv
+* main 0e37e2a [origin/main] Initial commit of my GitHub project
+
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+$ mkdir cloned_repos
+
+
+
+$ git clone ../remotes/my-github-project.git my-github-project
+Cloning into 'my-github-project'...
 done.
-README.txt
-cherry.txt
-featureA.txt
-hello.py
-[exit 0]
 
-[D:/Full-Stack/Week -4] $ git remote add github https://github.com/sumanthreddyboyalla01/Full-Stack-lab.git && git remote -v
-github	https://github.com/sumanthreddyboyalla01/Full-Stack-lab.git (fetch)
-github	https://github.com/sumanthreddyboyalla01/Full-Stack-lab.git (push)
-origin	../../../remote.git (fetch)
-origin	../../../remote.git (push)
-[exit 0]
+
+$ ls
+README.txt
+hello.py
+
+
+$ ls -a
+.
+..
+.git
+README.txt
+hello.py
+
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+$ git log --oneline
+0e37e2a Initial commit of my GitHub project
+
+
+$ git remote -v
+origin	/workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/cloned_repos/../remotes/my-github-project.git (fetch)
+origin	/workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/cloned_repos/../remotes/my-github-project.git (push)
+
+
+$ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+
+
+$ echo "Learning Git push and pull operations." >> README.txt
+
+
+
+$ git add README.txt
+
+
+
+$ git commit -m "Updated README for pull demonstration"
+[main e47e170] Updated README for pull demonstration
+ 1 file changed, 1 insertion(+)
+
+
+$ git push origin main
+To ../remotes/my-github-project.git
+   0e37e2a..e47e170  main -> main
+
+
+$ cat README.txt
+This repository contains both master and feature-A changes.
+I am learning Git version control.
+Learning how to unstage files.
+Changes made on master branch
+This is unfinished work for stash demonstration.
+
+
+$ git pull origin main
+From /workspace/scratch/99f9c6c9c17b/work/labhome/Desktop/fullstack/week4/github-lab/cloned_repos/../remotes/my-github-project
+ * branch            main       -> FETCH_HEAD
+   0e37e2a..e47e170  main       -> origin/main
+Updating 0e37e2a..e47e170
+Fast-forward
+ README.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+
+$ cat README.txt
+This repository contains both master and feature-A changes.
+I am learning Git version control.
+Learning how to unstage files.
+Changes made on master branch
+This is unfinished work for stash demonstration.
+Learning Git push and pull operations.
+
+
+$ git log --oneline
+e47e170 Updated README for pull demonstration
+0e37e2a Initial commit of my GitHub project
+
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+$ cat README.txt
+This repository contains both master and feature-A changes.
+I am learning Git version control.
+Learning how to unstage files.
+Changes made on master branch
+This is unfinished work for stash demonstration.
+Learning Git push and pull operations.
+
+
+$ git log --oneline
+e47e170 Updated README for pull demonstration
+0e37e2a Initial commit of my GitHub project
+
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+$ mkdir -p task4
+
+

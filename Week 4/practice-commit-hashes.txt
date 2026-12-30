@@ -1,51 +1,146 @@
-06eaf6eb6c954a5baab2c30b1d8b42a2829eb809
-07e20498807178c411fdd97da417cd0faf2d05b7
-0d34ec0389fff8b7a1aa21214a4691438a2fc0ea
-164693730e56ad0c7d334bea5377251007a1ebf0
-190b97199a462b7adb52c67b82175c3dc1e3d6bf
-199f8d5b5e59091d24b6ac1270a14e0e2f832a9f
-19c4763cfa508b8a78b6d2a9907879ae12c0b9fd
-19e54ff23ab560fa68a3c6a539b97546509b8842
-1a8cc181f1d2b969f15ff7470332555128918b4f
-2573022a9e3646ee051990f06c9f3817dc43124c
-2a8c8138473cb5b2b15bc6c512abf74b8f3e909b
-2ed6825439a0703b61e6eabc3a00ccee2541a9f8
-32424b18da6e9c33d5330aaf6dd71c6e977fcdd9
-34105a56c76770d9d4aa4472c10706dcb94b06a4
-384f5cd1d88d0bd9ac1e33d97932103bc098d953
-3877424725c590d075b57593d96639793dfa1776
-46c60cd860a367d4b6f7de06a37d45d43b450515
-4d5d1cc1b27d8c43719113eefefa73a97ed6ed77
-541fdd5ba560f27bb39c03ed369eeff84c0a5234
-584ac20687401cab84b031baa2e11eba7f07f9a3
-6e74a5e9ac96e5816cc86a85b5a6b0c8032bea6c
-73e0204f8ab8d3e9df208dceb8026f9903bca253
-7845c81c7dbcbf1d8ee8f43aef0983fac91d9677
-79ed8dfd7e376bfd0c2d6e2a7c1647bf432f4a39
-821a60c88b29e16e520223478895480d870d2662
-8452b7ffa25919f9a3fbbb4671eb5085eee419d6
-886fcb6f5080347d85fb2b88461661e7ce837415
-95ad471526cdbc8597c1b89d2472c7cf88b5fcc8
-984a49a4cff3d0cdf4a3240908534fc2416b93a4
-9929e6d26d0c7dc3e5dc691a011e679ce0d53505
-9b0ca89ef178dbbc9faa99c648dcb4c939403601
-aae6e012cd4586c270285fe5b7a210e01e5b1137
-acec34e7ccb52a759743c2ded1ec9419459ddb4b
-b774b2770abd708250c6eb6aac815776472b2cbf
-bbe5655ff192dc2e856d7abff78359d0c587da97
-bcb6c69aa936996f8740e27d5108a1d50d63583d
-c4065dcaf8d0f1da020a46fd16dd63c76c3045d0
-cd2c27042731aa39f34ebb9272af936aa3ae80dd
-dad6cd2265de5d4c4ca377b922d441ae2c13e4e2
-dd5c74b9b43398e817916bfb04e45a61e6ae6471
-de40e730c29fe014ecade2a0e5a28d458514a2f9
-e0a98687222f8bd473432fe7480d1f6c1d97b8f1
-e4e0c5426bf71c29c40f56b5d0e3ce8dc5b3e1c3
-e9b75a14f7dbc9204998fc95219dca6eefba224c
-ed641035c143bcda6fd753d9b7903d4d39333be0
-ef7bfedc94f9e022577285381a5e41585ce485fb
-efe471610d36d71ef9b0207fc8b921c9aebe4f86
-f1911784a8475e3318d922fc8d6250caa3968381
-f9b73939c959241c8c3d771a84fd2efd1d068c0f
-fc860d30635de795b2396ca301daeea48b9752fb
-fe6acd332da7c95a9dbec6ea22728be7d7c7ff3c
+# Genuine commit IDs from the latest reproduced run
+The main GitHub branch is separate from all local practice histories.
+
+## basic-git
+
+340e507a360788ac422694c99a788b269ca58d8e Reset demo commit 1
+
+4641eecf4e79e92529459db06fc512b697b1e226 Completed stash demonstration
+
+4c322ee3cac275ec922b36f3cb52e20a937ae468 Revert "Added temporary change for revert"
+
+54d947460450b9606585e55371172a5f9aabe59c Added extra feature
+
+5ac20a502a2dc3c7b2b5718de948cb483c73e76c Added hello Python program
+
+5cb0aab90cca4978da8bf4f823b881eab5259a33 Resolved merge conflict in Week 4 README
+
+64db5610c9ee96423ae512ac8a997e07ca6d2ded Initial commit: Added README file
+
+6d489f0307fb48f14f878f5891fd3218dec95e86 Updated README with learning details
+
+747dd8aa9563f0a84cf1a4e9a4b15b64efb5d709 Reset demo commit 2
+
+7494759ebe39cd532b4327d36898243619781c09 Added featureB.txt
+
+7de0a7e0edca8929a93504531bcc07591abb87c9 Added featureA.txt
+
+8b22094cc470381ca4e2a6a07db7aacc091a5219 Added cherry-pick feature
+
+8ceef8a19af528a2efd2050fa9850a800ac4b45e On master: Week 4 unfinished README changes
+
+9d0106ec18025fd4c12ad6979b60f96251e5e4c9 Updated Week 4 README on master
+
+a31b25810e33c39f1232a67dcf5c8db2639039c9 Reset demo commit 3
+
+b25f5997180489b7bb2a52c19a211e3fa2fc86c5 Added stash feature
+
+b2abfcf0504c4b4de7f6230ca309384ed5dccf99 Learning how to unstage files
+
+c50f0801791e0da03886b28f10402dad2d36337b index on master: 8b22094 Added cherry-pick feature
+
+c6bfe3e20aa487920d8ddf064ab4b869fdf38984 Modified Week 4 README on feature-A
+
+d41af38ca08a112e5b056528f661a929941028b5 Merge branch 'feature-A'
+
+e2b96576a716da85b1408dfa10a6b103ce23c313 Added temporary change for revert
+
+fa313de4551ce9eb6fc6f6a4e9a14cf650e9090d Modified Week 4 README on master
+
+fc502f7330bb6916ce1693f7b29f1b803b46b681 Reset demo commit 4
+
+## remote-collaboration
+
+05dffeb961914d93fb9e94935ad2bc993811aabb Added required validation based on review comment
+
+0c0c75b3d469bb20804f2596a0fd280eb6a6a0d2 Merge branch-y
+
+0e37e2a94ed45c01ebe195b9fa159009acbf1ab5 Initial commit of my GitHub project
+
+0e8ef0b88817b32be2cb1b0997206a591d29c28b Track local project status
+
+108901afc53b63fd2b26e2223af1bd2a07c0e88e User 1 updated README
+
+148c8fb38f6d1772ff31ffb9e41f02e0567ffff5 Merge feature-login-page
+
+186a96c4eccd1d544a64d8b586500680db381c49 Merge main into branch-x and resolve conflict
+
+1b2bd02c3323bb1364630e8f33100e6dc2794df0 User 2 modified file.txt
+
+3f0646c079d8496b59cd47b7adae1e25df1981e0 Merge branch-x
+
+6d3bf71b29b472b757d1c5123c93338ba6bba4b8 Added login page feature
+
+b6978e2bfcfff9ca6314511a9a2ac5b97e2ddaac User 2 updated hello.py
+
+bda02ff94600408c99195317ed28d56aacf51fa5 User 1 modified file.txt
+
+de0c51a7d8c019c4e4ade1193fd155b10796e1f4 Create local practice issue list
+
+e47e17028bd1b88a9bb47fc2cf625ed82da76526 Updated README for pull demonstration
+
+ed0b3198df42c4f83e48ce793bb1f09dd37e595e Implemented registration page. Closes #4
+
+f2385a541550e01ca77fcc6544919e94d2a28d24 Added file for merge conflict demonstration
+
+## gitignore
+
+871419fc1f7b36fa2a5034cc30f99926693c39a9 Added source file and gitignore rules
+
+## todo-list-manager
+
+0b353fbd1180266d005d645c720599a87871e315 Initialized To-Do List Manager application
+
+1a4102ca7dfc4f821618d26c44ad5e77bd555e39 Implemented view tasks feature
+
+4078c7fe5a698f09b3eaf007231e1b1114859413 Improved task name validation based on review
+
+512a9b02738152978f42c1457d7778fedcc514ba Merge feature-add-task
+
+62088fd0f638c25801a875f68525a6f3ebd566fd Added total task count based on review
+
+658864ca11942b07f18fc0a3b315dfc7e821a4b8 Merge feature-view-task
+
+7f46fe036cca6fde253386ccd58dc0ac5cacb81c Implemented add task feature
+
+e9604fff4a71007cc4ec08507c0965413db7ebcf Resolved merge conflict and integrated add and view features
+
+## git-hooks
+
+2a7b7720b588cf7e2e1bde4f6fb72ee9f5555125 Initialized Git hooks demonstration
+
+398776d588e6085ace85a8700b38546d641a70b9 Added commit message validation demonstration
+
+b3d194b1e94bed3efd3128d5a9d48a03a2ea2ae4 Updated application without debug statements
+
+## rebase
+
+027cb4115fff351658b072a749bb43171e717bec dashboard
+
+1f4b7d62874719f96fddaa67b411e14230b9435e Added login feature
+
+350de6284e170ce96d65a158fe30beef6ac717c6 docs
+
+441f89545a158e3108781dd3ec5167d94683230f Added settings feature
+
+4e5cfbe13c7bfd1b97bd960bc94b55d9fb1d461b Added settings feature
+
+5ae244a90e9d8c38ec2afb36c52af2dc224bdc50 Added registration feature
+
+6f84084e6f2c07f8d9c3cb9f82bb0a8d8a08f28c Added registration feature
+
+81cacc160dafa5c9f7a77b0f98296a5f40acba68 Added login feature
+
+82df385673e1f2e9389d80736f8a74edf2b70c84 Added database configuration
+
+955b6f4950d9464290584a3a55ec1359a1d2e2a1 Added project version
+
+9e7b5a96bef1c3494ec8d4bbf68d56e12a2acd09 dashboard
+
+a653e40122f40894ecba25311c62b09f12f7b1dd docs
+
+aab3fcbc3f50251119f6d5705e103ecc24826313 small update
+
+c20ce5f74ea4c87cc185f89e0ae7d95a73fa2869 Initial project setup
+
+fea360ac1be2a04aa4778945e9f1297650909545 Temporary testing file
