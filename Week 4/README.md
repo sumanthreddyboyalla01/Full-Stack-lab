@@ -20,7 +20,7 @@ The practice remote and collaboration exercises use local bare Git repositories 
 | 8 | Git hooks |
 | 9 | Rebase and interactive rebase |
 
-Each numbered task folder contains the recorded command results and relevant source files where applicable. Intentionally failing commands (merge conflicts, rejected hooks, and the dropped temporary file) demonstrate the requested behavior.
+Each numbered task folder contains only its recorded command results in terminal.txt. Intentionally failing commands (merge conflicts, rejected hooks, and the dropped temporary file) demonstrate the requested behavior.
 
 The original practice commit objects are preserved in the `practice-history/` Git bundles (including commits later reset, deleted or rebased). Their full IDs appear in [practice-commit-hashes.txt](practice-commit-hashes.txt). Use `git bundle verify` inside a Git repository to inspect a bundle. The independent practice histories are not the live repository's main branch.
 

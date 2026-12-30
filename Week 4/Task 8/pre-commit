@@ -1,9 +1,0 @@
-#!/bin/sh
-echo "Running pre-commit hook..."
-if git diff --cached --name-only | grep -qx app.py && git show :app.py | grep -q DEBUG; then
-  echo "ERROR: Debug statements detected."
-  echo "Remove debug statements before committing."
-  exit 1
-fi
-echo "Pre-commit validation passed."
-exit 0
